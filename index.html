@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oddball</title>
 <meta name="claude:search" content="Oddball is a daily GCSE maths trivia game where the obvious answer scores least. Each round has seven prompts like 'name a prime between 100 and 200', 25 seconds each, and an illustrated brass-helmet diver carries your number down an underwater cliff marked like a number line: the rarer the correct answer, the deeper it sinks and the more metres you score. Questions are written on a diver's slate over a storybook sea cross-section. A rare-answer number quiz in the spirit of daily puzzle games like Wordle.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&family=Big+Shoulders+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -17,6 +18,10 @@ body{margin:0;color:var(--ink);font:19px/1.45 var(--text);overflow-x:clip;min-he
 #sea{position:fixed;left:0;top:0;width:var(--w);height:calc(var(--w) * 1.7778);z-index:-2;display:block;
   transform:translateY(calc(var(--d) * (100vh - var(--w) * 1.7778)));transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#sea img{width:100%;height:100%;display:block}
+#ruler{position:absolute;inset:0}
+#ruler b{position:absolute;left:calc(var(--w)*.072);z-index:0;transform:translateY(-50%);font:800 20px/1 var(--stencil);color:var(--cream);text-shadow:0 1px 4px rgba(0,10,20,.9);white-space:nowrap}
+#ruler b::before{content:"";display:inline-block;width:14px;height:3px;background:currentColor;margin-right:6px;vertical-align:5px}
 #rope{position:fixed;left:0;bottom:100%;width:10px;z-index:-1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:5px;overflow:hidden;pointer-events:none;box-shadow:0 0 0 2px rgba(8,18,28,.55),0 0 22px rgba(255,240,200,.18)}
 #rope i{display:block;flex:none;background:var(--c);transition:height 1.3s cubic-bezier(.45,.05,.25,1);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 4px,transparent 4px 9px)}
 #rope i+i{box-shadow:inset 0 2px 0 rgba(8,18,28,.6)}
@@ -25,10 +30,15 @@ header{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 h1{font:900 46px/1 var(--stencil);margin:0;color:var(--ink);transition:color 1s}
 .tag{margin:4px 0 0;flex:1 1 260px;color:var(--ink);transition:color 1s}
 body.deep h1,body.deep .tag{color:var(--cream)}
-h1{display:flex;align-items:center}
+h1{display:flex;align-items:center;gap:12px}
+.emblem{width:64px;height:64px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,10,20,.35));transition:transform .4s}
+h1:hover .emblem{transform:rotate(-12deg) scale(1.06)}
 .buoy{display:inline-grid;place-items:center;width:.86em;height:.86em;margin-right:.04em;border-radius:50%;border:.11em solid currentColor;background:var(--cream);color:var(--ink);font:600 .5em/1 Georgia,serif;box-shadow:0 0 0 .06em var(--cream) inset}
 .buoy{font-size:.56em;width:1.62em;height:1.62em;border-width:.19em;margin-right:.08em}
-#snd{font:700 17px var(--text);min-height:44px;padding:0 16px;border-radius:4px;border:2px solid currentColor;background:transparent;color:var(--ink);cursor:pointer}
+#snd{width:48px;height:48px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid currentColor;background:rgba(244,235,214,.35);color:var(--ink);cursor:pointer;box-shadow:none}
+#snd .on,#snd[aria-pressed=true] .off{display:none}#snd[aria-pressed=true] .on{display:inline}
+#snd:hover{background:var(--t4);color:var(--ink);border-color:var(--ink)}
+body.deep #snd{background:rgba(4,18,28,.35)}body.deep #snd:hover{background:var(--t4);color:var(--ink)}
 body.deep #snd{color:var(--cream)}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:4vw;align-items:center;padding:24px 0}
 .stage{display:flex;align-items:center;gap:clamp(12px,3vw,40px)}
@@ -42,6 +52,9 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap
 @keyframes no{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .read{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .read strong{font:900 clamp(48px,6vw,104px)/.9 var(--stencil);white-space:nowrap;color:var(--cream);text-shadow:0 3px 10px rgba(0,16,30,.5)}
+.eq{font:800 20px/1.3 var(--stencil);color:var(--cream);text-shadow:0 1px 4px rgba(0,10,20,.8);max-width:340px}
+.eq:empty{display:none}.eq span.hi{background:var(--c);color:#fff;padding:0 6px;border-radius:2px;text-shadow:none}.eq span.hi.t0,.eq span.hi.t1,.eq span.hi.t4{color:#13212b}
+.work{font:700 21px/1.3 var(--text);margin:10px 0 0;color:var(--t2)}
 .tier{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 12px;border-radius:3px;font:800 26px/1.2 var(--stencil);background:var(--c);color:var(--ink)}
 .tier::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.85}
 .tier.t2{color:var(--cream)}
@@ -49,7 +62,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap
 @keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 .t0{--c:var(--t0)}.t1{--c:var(--t1)}.t2{--c:var(--t2)}.t3{--c:var(--t3)}.t4{--c:var(--t4)}.x{--c:var(--bad)}
 .slate{position:relative;background:var(--slate);border:6px solid var(--edge);border-radius:14px;padding:40px 40px 34px;box-shadow:0 18px 40px rgba(2,16,26,.45);animation:in .25s ease-out}
-.slate{background:radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),var(--slate);background-repeat:no-repeat;background-size:16px 16px;background-position:8px 8px,right 8px top 8px,left 8px bottom 8px,right 8px bottom 8px}
+.slate{background:radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),linear-gradient(rgba(46,127,168,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(46,127,168,.14) 1px,transparent 1px),var(--slate);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat;background-size:16px 16px,16px 16px,16px 16px,16px 16px,24px 24px,24px 24px;background-position:8px 8px,right 8px top 8px,left 8px bottom 8px,right 8px bottom 8px,-1px -1px,-1px -1px}
 @keyframes in{from{opacity:.2}}
 .slate h2{font:800 clamp(32px,3.6vw,42px)/1.08 var(--text);margin:0 0 20px}
 .slate h3{font:800 28px/1.1 var(--text);margin:0 0 12px}
@@ -62,7 +75,16 @@ input::placeholder{color:var(--ink);opacity:.35}
 input:focus{outline:3px solid var(--t1);outline-offset:2px}
 input.shake{animation:no .4s}
 button{font:700 21px var(--text);min-height:52px;padding:0 28px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
-button:active{box-shadow:0 1px 0 rgba(0,0,0,.35)}
+button{transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s,translate .18s}
+button:hover{background:#24506b;border-color:#24506b;translate:0 -2px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+button.alt:hover{background:var(--ink);color:var(--cream);border-color:var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+button:active{translate:0 2px;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+input{transition:border-color .18s,background-color .18s,box-shadow .18s}
+input:hover{border-color:var(--t2);background:rgba(255,255,255,.75)}
+input:focus::placeholder{opacity:.15}
+.depths tr,tbody tr{transition:background-color .15s}.depths tr:hover,table:not(.depths) tbody tr:hover{background:rgba(46,127,168,.09)}
+.diver img{transition:transform .3s}.diver:hover img{transform:rotate(-6deg)}
+.copied{animation:pop .4s cubic-bezier(.3,1.7,.5,1) both}
 button.alt{background:transparent;color:var(--ink);box-shadow:none}
 button:focus-visible{outline:3px solid var(--t1);outline-offset:3px}
 .air{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:700;font-size:17px}
@@ -109,6 +131,7 @@ td .tier{font-size:18px;padding:1px 10px 1px 8px;white-space:nowrap}
 .note{font-size:13px;color:var(--cream);margin:0;text-shadow:0 1px 3px rgba(0,10,20,.9)}
 .copied{align-self:center;font-weight:700}
 @media(max-width:860px){
+  .emblem{width:46px;height:46px}.eq{font-size:16px;max-width:200px}#ruler b{font-size:15px}
   .wrap{padding:16px 12px 20px}
   header{padding-left:22vw}h1{font-size:34px}.tag{display:none}
   main{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;padding-top:8px}
@@ -123,19 +146,19 @@ td .tier{font-size:18px;padding:1px 10px 1px 8px;white-space:nowrap}
 </style>
 </head>
 <body>
-<img id="sea" src="assets/scene.jpg" alt="">
+<div id="sea"><img src="assets/scene.jpg" alt=""><div id="ruler" aria-hidden="true"></div></div>
 <canvas id="fx"></canvas>
 <div id="rope" aria-hidden="true"></div>
 <div class="wrap">
 <header>
-  <h1 aria-label="Oddball"><span class="buoy" aria-hidden="true">π</span>DDBALL</h1>
+  <h1 aria-label="Oddball"><img class="emblem" src="assets/logo.svg" alt="">ODDBALL</h1>
   <p class="tag">Dive the number line. The obvious floats, the rare sinks.</p>
-  <button id="snd" aria-pressed="false">Sound off</button>
+  <button id="snd" aria-pressed="false" aria-label="Sound off" title="Sound"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
 </header>
 <main>
   <div class="stage" aria-hidden="true">
     <div class="diver" id="diver"><img src="assets/diver.svg" alt=""><b id="disc">?</b></div>
-    <div class="read" id="read"><strong id="m">0 m</strong><span id="tg"></span></div>
+    <div class="read" id="read"><strong id="m">0 m</strong><span class="eq" id="eq"></span><span id="tg"></span></div>
   </div>
   <section class="slate" id="app" aria-live="polite"><p>Loading…</p></section>
 </main>
@@ -264,6 +287,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,G=!calm&&windo
 /* the descent rope: one segment per answer, coloured by tier, as long as the distance it sank */
 const rope=$('rope');let ropeN=0;
 const drawRope=(n,grow)=>{ropeN=n;const sea=$('sea'),s=(sea.offsetHeight-innerHeight)/700,b=dv.getBoundingClientRect(),res=(S.res||[]).slice(0,n);
+  const y0=b.top+b.height*.1;$('ruler').innerHTML=Array.from({length:15},(_,i)=>`<b style="top:${y0+i*50*s}px">${f(i*500)} m</b>`).join('');
   rope.style.left=(b.left+b.width*.5-5)+'px';rope.style.bottom=(innerHeight-(b.top+b.height*.1))+'px';
   rope.innerHTML=res.map((r,i)=>`<i class="${r.ok?'t'+tier(r.pts):'x'}" style="height:${grow&&i==n-1?0:r.pts*s}px"></i>`).join('');
   if(grow&&n){const last=rope.lastElementChild;requestAnimationFrame(()=>requestAnimationFrame(()=>last.style.height=res[n-1].pts*s+'px'))}};
@@ -315,7 +339,7 @@ const snd={on:false,ctx:null,
   sink(){this.tone(520,1.8,'sine',.07,110);for(let i=0;i<5;i++)setTimeout(()=>this.tone(900+Math.random()*500,.06,'sine',.02,1400),i*260)},
   tick(){this.tone(880,.05,'square',.02)},wrong(){this.tone(190,.35,'sawtooth',.045,85)},
   win(t){[[523],[523,659],[523,659,784],[659,784,988,1319],[659,784,988,1319,1568]][t].forEach((f,i)=>setTimeout(()=>this.tone(f,.4,'triangle',.06),i*110))}};
-{const b=$('snd'),show=()=>{b.textContent=snd.on?'Sound on':'Sound off';b.setAttribute('aria-pressed',snd.on)};
+{const b=$('snd'),show=()=>{b.setAttribute('aria-label',snd.on?'Sound on':'Sound off');b.setAttribute('aria-pressed',snd.on)};
   try{snd.on=localStorage.getItem('oddball:snd')=='1'}catch{}show();
   b.addEventListener('click',()=>{snd.on=!snd.on;try{localStorage.setItem('oddball:snd',snd.on?'1':'0')}catch{}show();snd.tone(660,.12,'triangle')})}
 
@@ -329,7 +353,11 @@ const prog=()=>`<div class="prog">${round.map((_,i)=>{const r=S.res[i];return`<i
 const slate=(html,anim=true)=>{if(G){app.style.animation='none';app.innerHTML=html;if(anim)G.from(app.children,{y:18,opacity:0,duration:.45,stagger:.05,ease:'power3.out'});return}
   if(anim){app.style.animation='none';app.offsetHeight;app.style.animation=''}app.innerHTML=html};
 const sumTo=i=>(S.res||[]).slice(0,i).reduce((s,r)=>s+r.pts,0);
-const surface=()=>{setDepth(0);disc.textContent='?';meter.textContent='0 m';tg.innerHTML=''};
+const surface=()=>{setDepth(0);disc.textContent='?';meter.textContent='0 m';tg.innerHTML='';$('eq').innerHTML=''};
+/* the running sum of every answer's depth, e.g. 1,000 + 850 + 0 = 1,850 m */
+const eq=(n,hi)=>{const res=(S.res||[]).slice(0,n);$('eq').innerHTML=res.length<2&&!hi?'':res.map((r,i)=>`<span class="${i==n-1&&hi?'hi '+cls(r):''}">${f(r.pts*10)}</span>`).join(' + ')+(res.length>1?` = ${f(res.reduce((s,r)=>s+r.pts,0)*10)} m`:'')};
+/* prime factorisation with index notation, e.g. 264 = 2³ × 3 × 11 */
+const pf=n=>{if(n<2)return'';const out=[];let m=n;for(let p=2;p*p<=m;p++){let k=0;while(m%p==0){m/=p;k++}if(k)out.push(p+(k>1?sup(k):''))}if(m>1)out.push(m);return out.length==1&&!out[0].toString().match(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/)?`${f(n)} is prime`:`${f(n)} = ${out.join(' × ')}`};
 
 const home=()=>{cancelAnimationFrame(raf);surface();drawRope(0);const k=today(),done=ls.get('oddball:'+k),st=streak();
   const when=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
@@ -347,7 +375,7 @@ const home=()=>{cancelAnimationFrame(raf);surface();drawRope(0);const k=today(),
 
 const start=(mode,seed)=>{S={phase:'q',mode,seed,idx:0,res:[],day:today()};load();ask()};
 
-const ask=()=>{S.phase='q';save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';
+const ask=()=>{S.phase='q';save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';eq(S.idx);
   slate(`${prog()}<h2>Name ${p.q}</h2>
   <form id="f" novalidate><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Write a number"><button>Dive</button></form>
   <div class="air" id="air"><span>Air</span><div><b id="ab"></b></div><span id="as">${SECS} s</span></div>`);
@@ -360,7 +388,7 @@ const ask=()=>{S.phase='q';save();const p=round[S.idx],tot=sumTo(S.idx);setDepth
     if(s<lastSec){lastSec=s;if(s<=5&&s>0)snd.tick()}
     if(left<=0)answer(null);else raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
 
-const facts=n=>{if(n<2)return'';if(isP(n))return`${f(n)} is prime.`;const d=smallF(n);return`${f(n)} = ${d} × ${f(n/d)}.`};
+const facts=n=>n>1&&n<1e7?pf(n)+'.':'';
 
 const answer=a=>{cancelAnimationFrame(raf);const p=round[S.idx],ok=a!=null&&a>=p.lo&&a<=p.hi&&p.ok(a),pts=ok?p.pts.get(a):0;
   S.res.push({a,ok,pts});S.phase='reveal';save();reveal(false)};
@@ -371,19 +399,19 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   disc.textContent=a==null?'?':f(a);tg.innerHTML='';
   slate(`${prog()}<h2>Name ${p.q}</h2><hr>
   <div class="ans ${c}"><small>Your answer</small><strong>${a==null?'—':f(a)}</strong><em class="${c}">${r.ok?'+'+r.pts:'+0'} pts</em></div>
-  ${why?`<p class="why">${why}</p>`:''}
+  ${why?`<p class="why">${why}</p>`:r.ok&&a>1&&a<1e7?`<p class="work">${pf(a)}</p>`:''}
   <div class="row"><span>Most obvious</span><b>${top}</b></div><div class="row"><span>Rarest</span><b>${rare}</b></div>
   <div class="btns"><button id="next">${S.idx<6?'Next question':'Surface and see results'}</button></div>`,false);
   $('next').focus({preventScroll:true});$('next').addEventListener('click',()=>{S.idx++;S.idx<7?ask():end()});
-  const show=()=>{tg.innerHTML=tierTag(c,r.ok?TN[t]:a==null?'Out of air':'Wrong',!snap);if(!snap){popTag();if(G&&r.ok)G.fromTo(meter,{scale:1.12},{scale:1,transformOrigin:'left center',duration:.5,ease:'back.out(3)'})}if(snap||!r.ok)return;snd.win(t);if(t>=3&&!calm)fx.burst(TC[t],t==4?70:40)};
+  const show=()=>{tg.innerHTML=tierTag(c,r.ok?TN[t]:a==null?'Out of air':'Wrong',!snap);eq(S.idx+1,r.ok);if(!snap){popTag();if(G&&r.ok)G.fromTo(meter,{scale:1.12},{scale:1,transformOrigin:'left center',duration:.5,ease:'back.out(3)'})}if(snap||!r.ok)return;snd.win(t);if(t>=3&&!calm)fx.burst(TC[t],t==4?70:40)};
   const before=sumTo(S.idx);drawRope(S.idx+1,!snap);
-  if(G&&!snap){G.from(app.querySelectorAll('.ans,.why,.row,.btns'),{y:14,opacity:0,duration:.4,stagger:.07,delay:.05,ease:'power3.out'});G.from(app.querySelectorAll('.prog i')[S.idx],{scaleX:0,transformOrigin:'left center',duration:.5,ease:'power3.out'})}
+  if(G&&!snap){G.from(app.querySelectorAll('.ans,.why,.work,.row,.btns'),{y:14,opacity:0,duration:.4,stagger:.07,delay:.05,ease:'power3.out'});G.from(app.querySelectorAll('.prog i')[S.idx],{scaleX:0,transformOrigin:'left center',duration:.5,ease:'power3.out'})}
   if(!r.ok){setDepth(before,snap);meter.textContent=f(before*10)+' m';if(!snap){snd.wrong();dv.classList.remove('no');dv.offsetWidth;dv.classList.add('no')}show();return}
   setDepth(before+r.pts,snap,!snap);if(!snap)snd.sink();countTo(before*10,(before+r.pts)*10,snap?0:DIVE,show)};
 
 const end=()=>{cancelAnimationFrame(raf);S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
   if(S.mode=='daily'&&!ls.get('oddball:'+S.day))ls.set('oddball:'+S.day,{total,res:S.res});
-  const avg=Math.round(total/7);setDepth(total);disc.textContent=f(total);meter.textContent=f(total*10)+' m';tg.innerHTML=tierTag('t'+tier(avg),TN[tier(avg)]+' avg',true);popTag();drawRope(7);
+  const avg=Math.round(total/7);setDepth(total);disc.textContent=f(total);meter.textContent=f(total*10)+' m';tg.innerHTML=tierTag('t'+tier(avg),TN[tier(avg)]+' avg',true);popTag();drawRope(7);eq(7);
   const grid=S.res.map(r=>r.ok?EM[tier(r.pts)]:'🟥').join(''),k=S.day||today();
   const share=`Oddball ${S.mode=='daily'?'#'+dayNo(k):'(practice)'}: ${total}/700 · ${f(total*10)} m\n${grid}`;
   slate(`<h3>${S.mode=='daily'?"Today's dive":'Practice dive'}</h3><div class="total">${total}<small> / 700 points</small></div>
@@ -391,7 +419,7 @@ const end=()=>{cancelAnimationFrame(raf);S.phase='end';save();const total=S.res.
   <table><tbody>${round.map((p,i)=>{const r=S.res[i];return`<tr><td>${p.q[0].toUpperCase()+p.q.slice(1)}</td><td>${r.a==null?'—':f(r.a)}</td><td>${tierTag(cls(r),r.ok?r.pts:'0')}</td></tr>`}).join('')}</tbody></table>
   <div class="btns"><button id="copy">Copy result</button><button class="alt" id="again">Practice dive</button><button class="alt" id="home">Home</button><span class="copied" id="cp"></span></div>`);
   if(total>=450&&!calm)setTimeout(()=>fx.burst(TC[4],80),300);
-  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(share);$('cp').textContent='Copied'}catch{$('cp').textContent=share}});
+  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(share);$('cp').textContent='';requestAnimationFrame(()=>$('cp').textContent='Copied ✓')}catch{$('cp').textContent=share}});
   $('again').addEventListener('click',()=>start('practice',Math.floor(Math.random()*2**31)));
   $('home').addEventListener('click',()=>{S={phase:'home'};save();home()})};
 
