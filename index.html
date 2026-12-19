@@ -7,13 +7,13 @@
 <meta name="claude:search" content="Oddball is a daily GCSE maths trivia game where the obvious answer scores least. Each round has seven prompts like 'name a prime between 100 and 200', 25 seconds each, and an illustrated brass-helmet diver carries your number down an underwater cliff marked like a number line: the rarer the correct answer, the deeper it sinks and the more metres you score. Questions are written on a diver's slate over a storybook sea cross-section. A rare-answer number quiz in the spirit of daily puzzle games like Wordle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&family=Bitter:wght@400;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&family=Big+Shoulders+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--d:0;--ink:#17222e;--cream:#f4ebd6;--slate:#eee8da;--edge:#c9c0ac;--muted:#5a6470;
   --t0:#cfc4ae;--t1:#4fb3c8;--t2:#2e7fa8;--t3:#e8734a;--t4:#f2c14e;--bad:#d9573b;
-  --w:max(100vw,107vh);--stencil:"Big Shoulders Stencil Display",Impact,sans-serif;--slab:Bitter,Georgia,serif}
+  --w:max(100vw,107vh);--stencil:"Big Shoulders Stencil Display",Impact,sans-serif;--text:"Big Shoulders Text","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:#04121c}
+body{margin:0;color:var(--ink);font:19px/1.45 var(--text);overflow-x:clip;min-height:100vh;background:#04121c}
 #sea{position:fixed;left:0;top:0;width:var(--w);height:calc(var(--w) * 1.7778);z-index:-2;display:block;
   transform:translateY(calc(var(--d) * (100vh - var(--w) * 1.7778)));transition:transform 1.9s cubic-bezier(.4,.05,.2,1)}
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -23,9 +23,9 @@ h1{font:900 46px/1 var(--stencil);margin:0;color:var(--ink);transition:color 1s}
 .tag{margin:4px 0 0;flex:1 1 260px;color:var(--ink);transition:color 1s}
 body.deep h1,body.deep .tag{color:var(--cream)}
 h1{display:flex;align-items:center}
-.buoy{display:inline-grid;place-items:center;width:.86em;height:.86em;margin-right:.04em;border-radius:50%;border:.11em solid currentColor;background:var(--cream);color:var(--ink);font:600 .5em/1 var(--slab);box-shadow:0 0 0 .06em var(--cream) inset}
+.buoy{display:inline-grid;place-items:center;width:.86em;height:.86em;margin-right:.04em;border-radius:50%;border:.11em solid currentColor;background:var(--cream);color:var(--ink);font:600 .5em/1 Georgia,serif;box-shadow:0 0 0 .06em var(--cream) inset}
 .buoy{font-size:.56em;width:1.62em;height:1.62em;border-width:.19em;margin-right:.08em}
-#snd{font:700 14px "Public Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:2px solid currentColor;background:transparent;color:var(--ink);cursor:pointer}
+#snd{font:700 17px var(--text);min-height:44px;padding:0 16px;border-radius:4px;border:2px solid currentColor;background:transparent;color:var(--ink);cursor:pointer}
 body.deep #snd{color:var(--cream)}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:4vw;align-items:center;padding:24px 0}
 .stage{display:flex;align-items:center;gap:clamp(12px,3vw,40px)}
@@ -38,7 +38,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap
 @keyframes sink{20%{transform:translateY(18px) rotate(8deg)}60%{transform:translateY(10px) rotate(6deg)}}
 @keyframes no{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .read{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.read strong{font:900 clamp(56px,7.5vw,120px)/.9 var(--stencil);white-space:nowrap;color:var(--cream);text-shadow:0 3px 10px rgba(0,16,30,.5)}
+.read strong{font:900 clamp(48px,6vw,104px)/.9 var(--stencil);white-space:nowrap;color:var(--cream);text-shadow:0 3px 10px rgba(0,16,30,.5)}
 .tier{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 12px;border-radius:3px;font:800 26px/1.2 var(--stencil);background:var(--c);color:var(--ink)}
 .tier::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.85}
 .tier.t2{color:var(--cream)}
@@ -48,9 +48,9 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap
 .slate{position:relative;background:var(--slate);border:6px solid var(--edge);border-radius:14px;padding:40px 40px 34px;box-shadow:0 18px 40px rgba(2,16,26,.45);animation:in .5s ease-out}
 .slate{background:radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),var(--slate);background-repeat:no-repeat;background-size:16px 16px;background-position:8px 8px,right 8px top 8px,left 8px bottom 8px,right 8px bottom 8px}
 @keyframes in{from{opacity:0;transform:translateY(16px) rotate(.6deg)}}
-.slate h2{font:600 clamp(26px,3vw,34px)/1.18 var(--slab);margin:0 0 20px}
-.slate h3{font:600 24px/1.2 var(--slab);margin:0 0 12px}
-.prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-weight:600;font-size:14px;color:var(--muted)}
+.slate h2{font:800 clamp(32px,3.6vw,42px)/1.08 var(--text);margin:0 0 20px}
+.slate h3{font:800 28px/1.1 var(--text);margin:0 0 12px}
+.prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-weight:600;font-size:17px;color:var(--muted)}
 .prog i{width:26px;height:10px;border-radius:2px;background:rgba(23,34,46,.12)}
 .prog i[class]{background:var(--c)}.prog i.on{background:none;outline:2px solid var(--ink);outline-offset:-2px}
 form{display:flex;gap:12px;flex-wrap:wrap}
@@ -58,50 +58,50 @@ input{flex:1 1 200px;font:800 40px/1 var(--stencil);color:var(--ink);background:
 input::placeholder{color:var(--ink);opacity:.35}
 input:focus{outline:3px solid var(--t1);outline-offset:2px}
 input.shake{animation:no .4s}
-button{font:700 18px "Public Sans",sans-serif;min-height:52px;padding:0 28px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
+button{font:700 21px var(--text);min-height:52px;padding:0 28px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 button.alt{background:transparent;color:var(--ink);box-shadow:none}
 button:focus-visible{outline:3px solid var(--t1);outline-offset:3px}
-.air{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:700;font-size:14px}
+.air{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:700;font-size:17px}
 .air div{flex:1;height:16px;border:2px solid var(--ink);border-radius:3px;background:rgba(23,34,46,.12);padding:2px}
 .air b{display:block;height:100%;width:100%;background:var(--t1);border-radius:1px}
 .air span:last-child{font:800 22px var(--stencil);min-width:2.6em;text-align:right}
 .air.low b{background:var(--bad);animation:blink .5s infinite alternate}
 @keyframes blink{to{opacity:.4}}
-.hint{font-size:14px;color:var(--muted);margin:16px 0 0}
+.hint{font-size:17px;color:var(--muted);margin:16px 0 0}
 .log{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:800 18px/1 var(--stencil);color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
 .plan{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}
 .plan li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;margin:0}
 .plan b{font:900 40px/.9 var(--stencil);color:var(--t2)}
-.plan span{font:600 18px/1.3 var(--slab)}
-.plan small{display:block;font:400 14px/1.4 "Public Sans",sans-serif;color:var(--muted);margin-top:2px}
+.plan span{font:700 22px/1.2 var(--text)}
+.plan small{display:block;font:400 17px/1.35 var(--text);color:var(--muted);margin-top:2px}
 .depths{margin:0 0 6px;border-top:2px solid var(--ink)}
 .depths caption{text-align:left;font:800 18px var(--stencil);color:var(--muted);padding-bottom:6px}
 .depths td{border-bottom:1px dashed rgba(23,34,46,.3);padding:6px 4px;font:800 21px/1.2 var(--stencil);text-align:left;white-space:nowrap}
 .depths td:last-child{text-align:right;width:auto;color:var(--muted)}
 .depths .sw{display:inline-block;width:58px}.depths i{display:inline-block;width:34px;height:12px;background:var(--c);border:1.5px solid var(--ink);vertical-align:1px}
 .depths tr:nth-child(1) i{width:14px}.depths tr:nth-child(2) i{width:22px}.depths tr:nth-child(3) i{width:30px}.depths tr:nth-child(4) i{width:38px}.depths tr:nth-child(5) i{width:46px}
-.logged{font:600 18px var(--slab);margin:16px 0 0}
+.logged{font:600 21px var(--text);margin:16px 0 0}
 hr{border:0;border-top:2px solid rgba(23,34,46,.15);margin:20px 0}
 .ans{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.ans small{font-weight:600;font-size:14px;color:var(--muted)}
+.ans small{font-weight:600;font-size:17px;color:var(--muted)}
 .ans strong{font:900 56px/1 var(--stencil)}
 .ans em{font:800 32px var(--stencil);font-style:normal;color:var(--c)}
 .ans em.t0,.ans em.t1{color:var(--t2)}
-.why{font:600 18px/1.35 var(--slab);color:var(--bad);margin:8px 0 0}
+.why{font:700 21px/1.3 var(--text);color:var(--bad);margin:8px 0 0}
 .bar{display:flex;gap:2px;align-items:center;margin-top:20px}
 .bar i{flex:1;height:18px;background:var(--c)}
 .bar i.me{height:28px;outline:3px solid var(--ink);outline-offset:-1px}
-.ends{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
-.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:baseline;margin-top:12px}
-.row span{font-weight:600;font-size:14px;color:var(--muted)}
-.row b{font:600 22px/1.25 var(--slab);overflow-wrap:anywhere}
+.ends{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:var(--muted);margin-top:6px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;margin-top:12px}
+.row span{font-weight:600;font-size:17px;color:var(--muted)}
+.row b{font:700 25px/1.2 var(--text);overflow-wrap:anywhere}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .tiers{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .tiers .tier{font-size:20px;padding:2px 12px 2px 10px}
 ol{margin:0;padding-left:1.3em}li{margin:4px 0}
 table{width:100%;border-collapse:collapse;margin:14px 0 0}
-td{padding:9px 4px;border-bottom:1px solid rgba(23,34,46,.15);vertical-align:middle;font-size:15px}
+td{padding:9px 4px;border-bottom:1px solid rgba(23,34,46,.15);vertical-align:middle;font-size:18px}
 td:nth-child(2){font:900 24px var(--stencil);white-space:nowrap;text-align:right}
 td:last-child{text-align:right;width:1%}
 td .tier{font-size:18px;padding:1px 10px 1px 8px;white-space:nowrap}
@@ -115,7 +115,7 @@ td .tier{font-size:18px;padding:1px 10px 1px 8px;white-space:nowrap}
   main{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;padding-top:8px}
   .stage{padding-left:22vw;flex-wrap:nowrap;justify-content:flex-start}
   .diver{--dw:clamp(130px,36vw,200px)}
-  .read strong{font-size:clamp(44px,12vw,72px)}.tier{font-size:22px}
+  .read strong{font-size:clamp(38px,10vw,60px)}.tier{font-size:22px}
   .slate{padding:26px 22px 24px;border-width:5px}
   .ans strong{font-size:44px}.row{grid-template-columns:96px minmax(0,1fr)}.row b{font-size:19px}
   .note{padding-left:4px}
@@ -209,8 +209,8 @@ const salience=(n,i,L)=>{let s=4.5*Math.exp(-i/1.6)+2*Math.exp(-(L-1-i)/1.2);
   return s+(hash(n)%1000)/3000};
 const build=(t,seed)=>{const p=t(rng(seed)),v=[];for(let n=p.lo;n<=p.hi;n++)if(p.ok(n))v.push(n);
   const L=v.length,order=v.map((n,i)=>[n,salience(n,i,L)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  p.pts=new Map(order.map((n,r)=>[n,Math.round(10+90*(r/(L-1))**.85)]));p.order=order;p.n=L;return p};
-const tier=p=>p<30?0:p<55?1:p<75?2:p<92?3:4;
+  p.pts=new Map(order.map((n,r)=>{const q=r/(L-1);return[n,q<.3?10:q<.55?30:q<.75?60:q<.92?85:100]}));p.order=order;p.n=L;return p};
+const PTS=[10,30,60,85,100],tier=p=>p>=100?4:p>=85?3:p>=60?2:p>=30?1:0;
 const TN=['Obvious','Common','Uncommon','Rare','Legendary'],EM=['⬜','🟦','🟩','🟪','🟨'];
 
 const makeRound=seed=>{const r=rng(seed),idx=[...B.keys()],out=[];
@@ -232,8 +232,8 @@ const setDepth=(pts,snap)=>{depth=pts/100;
   if(snap){$('sea').style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>$('sea').style.transition=''))}
   root.style.setProperty('--d',depth);document.body.classList.toggle('deep',pts>=12);
   if(!snap&&pts>0){fx.boost=performance.now()+1900;dv.classList.remove('sink');dv.offsetWidth;dv.classList.add('sink')}};
-const countTo=(to,ms,done)=>{if(calm||!ms||!to){meter.textContent=to+' m';done?.();return}
-  const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/ms);meter.textContent=Math.round(to*(1-(1-k)**3))+' m';k<1?requestAnimationFrame(step):done?.()};requestAnimationFrame(step)};
+const countTo=(to,ms,done)=>{if(calm||!ms||!to){meter.textContent=f(to)+' m';done?.();return}
+  const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/ms);meter.textContent=f(Math.round(to*(1-(1-k)**3)))+' m';k<1?requestAnimationFrame(step):done?.()};requestAnimationFrame(step)};
 const tierTag=(t,txt,pop)=>`<span class="tier ${t}${pop?' pop':''}">${txt}</span>`;
 
 /* bubbles from the helmet, drifting maths "plankton", bursts for rare answers */
@@ -253,11 +253,11 @@ const fx={c:$('fx'),g:[],boost:0};
     ctx.textAlign='center';ctx.textBaseline='middle';
     fx.g=fx.g.filter(g=>{
       if(g.k=='p'){g.y-=g.v*sp;g.x+=Math.sin(t/1600+g.ph)*.25;if(g.y<-30)Object.assign(g,plank(),{y:innerHeight+20});
-        ctx.globalAlpha=Math.min(.55,depth*.9);ctx.fillStyle='#bfe9f2';ctx.font=`600 ${g.s}px Bitter,serif`;ctx.fillText(g.ch,g.x,g.y);return true}
+        ctx.globalAlpha=Math.min(.55,depth*.9);ctx.fillStyle='#bfe9f2';ctx.font=`600 ${g.s}px "Big Shoulders Text",serif`;ctx.fillText(g.ch,g.x,g.y);return true}
       if(g.k=='b'){g.y-=g.v*(fast?2.5:1);g.x+=Math.sin(t/300+g.ph)*.6;g.life-=.004;if(g.y<-20||g.life<=0)return false;
         ctx.globalAlpha=.7*g.life;ctx.strokeStyle='#e8fbff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,7);ctx.stroke();return true}
       g.x+=g.vx;g.y+=g.vy;g.vx*=.95;g.vy=g.vy*.95-.06;g.life-=.013;if(g.life<=0)return false;
-      ctx.globalAlpha=g.life;ctx.fillStyle=g.col;ctx.font=`600 ${g.s}px Bitter,serif`;ctx.fillText(g.ch,g.x,g.y);return true});
+      ctx.globalAlpha=g.life;ctx.fillStyle=g.col;ctx.font=`600 ${g.s}px "Big Shoulders Text",serif`;ctx.fillText(g.ch,g.x,g.y);return true});
     ctx.globalAlpha=1;requestAnimationFrame(loop)};
   if(!calm)requestAnimationFrame(loop)}
 
@@ -283,14 +283,14 @@ const slate=html=>{app.style.animation='none';app.offsetHeight;app.style.animati
 const surface=()=>{setDepth(0);disc.textContent='?';meter.textContent='0 m';tg.innerHTML=''};
 
 const home=()=>{cancelAnimationFrame(raf);surface();const k=today(),done=ls.get('oddball:'+k),st=streak();
-  const when=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),R=[[0,29],[30,54],[55,74],[75,91],[92,100]];
+  const when=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   slate(`<div class="log"><span>Dive plan</span><span>No. ${dayNo(k)} · ${when}</span></div>
   <h2>Name a number nobody else would.</h2>
   <ol class="plan"><li><b>1</b><span>Seven maths questions<small>25 seconds of air for each</small></span></li>
   <li><b>2</b><span>Write one whole number on the slate<small>it has to be correct to leave the surface</small></span></li>
-  <li><b>3</b><span>The diver carries it down<small>obvious answers stay shallow, rare ones sink deep; every metre is a point</small></span></li></ol>
-  <table class="depths"><caption>Depth table</caption><tbody>${TN.map((n,i)=>`<tr class="t${i}"><td><span class="sw"><i></i></span>${n}</td><td>${R[i][0]}–${R[i][1]} m</td></tr>`).join('')}</tbody></table>
-  ${done?`<p class="logged">Logged today: <b>${done.total} m</b>. Come back tomorrow, or practise.</p>`:''}${st?`<p class="hint">Streak: ${st} day${st>1?'s':''} in a row</p>`:''}
+  <li><b>3</b><span>The diver carries it down<small>obvious answers stay shallow, rare ones sink deep. Up to 100 points (1,000 m) each</small></span></li></ol>
+  <table class="depths"><caption>Depth table</caption><tbody>${TN.map((n,i)=>`<tr class="t${i}"><td><span class="sw"><i></i></span>${n}</td><td>${PTS[i]} pts · ${f(PTS[i]*10)} m</td></tr>`).join('')}</tbody></table>
+  ${done?`<p class="logged">Logged today: <b>${done.total} points</b> (${f(done.total*10)} m). Come back tomorrow, or practise.</p>`:''}${st?`<p class="hint">Streak: ${st} day${st>1?'s':''} in a row</p>`:''}
   <div class="btns">${done?`<button id="see">See today's dive</button>`:`<button id="daily">Start today's dive</button>`}<button class="alt" id="prac">Practice dive</button></div>`);
   $('daily')?.addEventListener('click',()=>start('daily',hash('oddball'+k)));
   $('see')?.addEventListener('click',()=>{S={phase:'end',mode:'daily',seed:hash('oddball'+k),idx:7,res:done.res,day:k};load();end()});
@@ -321,7 +321,7 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   const top=p.order.slice(0,3).map(f).join(', '),rare=p.order.slice(-3).reverse().map(f).join(', ');
   disc.textContent=a==null?'?':f(a);tg.innerHTML='';
   slate(`${prog()}<h2>Name ${p.q}</h2><hr>
-  <div class="ans ${c}"><small>Your answer</small><strong>${a==null?'—':f(a)}</strong><em class="${c}">${r.ok?'+'+r.pts:'+0'}</em></div>
+  <div class="ans ${c}"><small>Your answer</small><strong>${a==null?'—':f(a)}</strong><em class="${c}">${r.ok?'+'+r.pts:'+0'} pts</em></div>
   ${why?`<p class="why">${why}</p>`:''}
   <div class="bar" aria-hidden="true">${p.order.map(n=>`<i class="t${tier(p.pts.get(n))}${n===a?' me':''}"></i>`).join('')}</div>
   <div class="ends"><span>Floats: obvious</span><span>${p.n} valid answers</span><span>Sinks: rarest</span></div>
@@ -330,16 +330,16 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   $('next').focus({preventScroll:true});$('next').addEventListener('click',()=>{S.idx++;S.idx<7?ask():end()});
   const show=()=>{tg.innerHTML=tierTag(c,r.ok?TN[t]:a==null?'Out of air':'Wrong',!snap);if(snap||!r.ok)return;snd.win(t);if(t>=3&&!calm)fx.burst(TC[t],t==4?70:40)};
   if(!r.ok){setDepth(0,snap);meter.textContent='0 m';if(!snap){snd.wrong();dv.classList.remove('no');dv.offsetWidth;dv.classList.add('no')}show();return}
-  setDepth(r.pts,snap);if(!snap)snd.sink();countTo(r.pts,snap?0:1900,show)};
+  setDepth(r.pts,snap);if(!snap)snd.sink();countTo(r.pts*10,snap?0:1900,show)};
 
 const end=()=>{cancelAnimationFrame(raf);S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
   if(S.mode=='daily'&&!ls.get('oddball:'+S.day))ls.set('oddball:'+S.day,{total,res:S.res});
   const avg=Math.round(total/7);setDepth(avg);disc.textContent=f(total);meter.textContent='';tg.innerHTML='';setTimeout(()=>tg.innerHTML=tierTag('t'+tier(avg),'Average: '+TN[tier(avg)],true),calm?0:1900);
   const grid=S.res.map(r=>r.ok?EM[tier(r.pts)]:'🟥').join(''),k=S.day||today();
-  const share=`Oddball ${S.mode=='daily'?'#'+dayNo(k):'(practice)'}: dived ${total} m\n${grid}`;
-  slate(`<h3>${S.mode=='daily'?"Today's dive":'Practice dive'}</h3><div class="total">${total} m<small> of 700</small></div>
-  <p class="hint">Deepest single answer: ${best} m</p>
-  <table><tbody>${round.map((p,i)=>{const r=S.res[i];return`<tr><td>${p.q[0].toUpperCase()+p.q.slice(1)}</td><td>${r.a==null?'—':f(r.a)}</td><td>${tierTag(cls(r),r.ok?r.pts+' m':'0')}</td></tr>`}).join('')}</tbody></table>
+  const share=`Oddball ${S.mode=='daily'?'#'+dayNo(k):'(practice)'}: ${total}/700 · ${f(total*10)} m\n${grid}`;
+  slate(`<h3>${S.mode=='daily'?"Today's dive":'Practice dive'}</h3><div class="total">${total}<small> / 700 points</small></div>
+  <p class="hint">You dived ${f(total*10)} m in total. Deepest single answer: ${f(best*10)} m</p>
+  <table><tbody>${round.map((p,i)=>{const r=S.res[i];return`<tr><td>${p.q[0].toUpperCase()+p.q.slice(1)}</td><td>${r.a==null?'—':f(r.a)}</td><td>${tierTag(cls(r),r.ok?r.pts:'0')}</td></tr>`}).join('')}</tbody></table>
   <div class="btns"><button id="copy">Copy result</button><button class="alt" id="again">Practice dive</button><button class="alt" id="home">Home</button><span class="copied" id="cp"></span></div>`);
   if(total>=450&&!calm)setTimeout(()=>fx.burst(TC[4],80),1900);
   $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(share);$('cp').textContent='Copied'}catch{$('cp').textContent=share}});
