@@ -17,6 +17,9 @@ body{margin:0;color:var(--ink);font:19px/1.45 var(--text);overflow-x:clip;min-he
 #sea{position:fixed;left:0;top:0;width:var(--w);height:calc(var(--w) * 1.7778);z-index:-2;display:block;
   transform:translateY(calc(var(--d) * (100vh - var(--w) * 1.7778)));transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#rope{position:fixed;left:0;bottom:100%;width:10px;z-index:-1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:5px;overflow:hidden;pointer-events:none;box-shadow:0 0 0 2px rgba(8,18,28,.55),0 0 22px rgba(255,240,200,.18)}
+#rope i{display:block;flex:none;background:var(--c);transition:height 1.3s cubic-bezier(.45,.05,.25,1);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 4px,transparent 4px 9px)}
+#rope i+i{box-shadow:inset 0 2px 0 rgba(8,18,28,.6)}
 .wrap{min-height:100vh;display:flex;flex-direction:column;padding:24px 4vw 28px max(16vw,120px)}
 header{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
 h1{font:900 46px/1 var(--stencil);margin:0;color:var(--ink);transition:color 1s}
@@ -59,7 +62,7 @@ input::placeholder{color:var(--ink);opacity:.35}
 input:focus{outline:3px solid var(--t1);outline-offset:2px}
 input.shake{animation:no .4s}
 button{font:700 21px var(--text);min-height:52px;padding:0 28px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+button:active{box-shadow:0 1px 0 rgba(0,0,0,.35)}
 button.alt{background:transparent;color:var(--ink);box-shadow:none}
 button:focus-visible{outline:3px solid var(--t1);outline-offset:3px}
 .air{display:flex;align-items:center;gap:12px;margin-top:22px;font-weight:700;font-size:17px}
@@ -89,10 +92,6 @@ hr{border:0;border-top:2px solid rgba(23,34,46,.15);margin:20px 0}
 .ans em{font:800 32px var(--stencil);font-style:normal;color:var(--c)}
 .ans em.t0,.ans em.t1{color:var(--t2)}
 .why{font:700 21px/1.3 var(--text);color:var(--bad);margin:8px 0 0}
-.bar{display:flex;gap:2px;align-items:center;margin-top:20px}
-.bar i{flex:1;height:18px;background:var(--c)}
-.bar i.me{height:28px;outline:3px solid var(--ink);outline-offset:-1px}
-.ends{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:var(--muted);margin-top:6px}
 .row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;margin-top:12px}
 .row span{font-weight:600;font-size:17px;color:var(--muted)}
 .row b{font:700 25px/1.2 var(--text);overflow-wrap:anywhere}
@@ -126,6 +125,7 @@ td .tier{font-size:18px;padding:1px 10px 1px 8px;white-space:nowrap}
 <body>
 <img id="sea" src="assets/scene.jpg" alt="">
 <canvas id="fx"></canvas>
+<div id="rope" aria-hidden="true"></div>
 <div class="wrap">
 <header>
   <h1 aria-label="Oddball"><span class="buoy" aria-hidden="true">π</span>DDBALL</h1>
@@ -141,6 +141,7 @@ td .tier{font-size:18px;padding:1px 10px 1px 8px;white-space:nowrap}
 </main>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 {
 /* ---------- maths helpers ---------- */
@@ -226,7 +227,17 @@ const streak=()=>{let s=0,d=new Date();for(;;){const k=`${d.getFullYear()}-${Str
 
 /* ---------- scene: depth, bubbles, sound ---------- */
 const $=id=>document.getElementById(id),app=$('app'),root=document.documentElement,dv=$('diver'),disc=$('disc'),meter=$('m'),tg=$('tg');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,G=!calm&&window.gsap?window.gsap:null;
+/* the descent rope: one segment per answer, coloured by tier, as long as the distance it sank */
+const rope=$('rope');let ropeN=0;
+const drawRope=(n,grow)=>{ropeN=n;const sea=$('sea'),s=(sea.offsetHeight-innerHeight)/700,b=dv.getBoundingClientRect(),res=(S.res||[]).slice(0,n);
+  rope.style.left=(b.left+b.width*.5-5)+'px';rope.style.bottom=(innerHeight-(b.top+b.height*.1))+'px';
+  rope.innerHTML=res.map((r,i)=>`<i class="${r.ok?'t'+tier(r.pts):'x'}" style="height:${grow&&i==n-1?0:r.pts*s}px"></i>`).join('');
+  if(grow&&n){const last=rope.lastElementChild;requestAnimationFrame(()=>requestAnimationFrame(()=>last.style.height=res[n-1].pts*s+'px'))}};
+addEventListener('resize',()=>drawRope(ropeN));
+/* springy feedback on every button press */
+addEventListener('pointerdown',e=>{const b=e.target.closest?.('button');if(b&&G)G.fromTo(b,{scale:.9},{scale:1,duration:.6,ease:'elastic.out(1,.35)',overwrite:true})});
+const popTag=()=>{if(G&&tg.firstElementChild)G.from(tg.firstElementChild,{scale:.3,rotation:-14,opacity:0,duration:.7,ease:'back.out(2.2)'})};
 const TC=['#cfc4ae','#4fb3c8','#2e7fa8','#e8734a','#f2c14e'];
 let depth=0;
 /* the dive is continuous: depth is the round's running total (700 points = the seabed) */
@@ -237,7 +248,7 @@ const setDepth=(total,snap,sink)=>{depth=total/700;
   if(sink){fx.boost=performance.now()+DIVE;dv.classList.remove('sink');dv.offsetWidth;dv.classList.add('sink')}};
 const countTo=(from,to,ms,done)=>{if(calm||!ms||from==to){meter.textContent=f(to)+' m';done?.();return}
   const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/ms);meter.textContent=f(Math.round(from+(to-from)*(1-(1-k)**3)))+' m';k<1?requestAnimationFrame(step):done?.()};requestAnimationFrame(step)};
-const tierTag=(t,txt,pop)=>`<span class="tier ${t}${pop?' pop':''}">${txt}</span>`;
+const tierTag=(t,txt,pop)=>`<span class="tier ${t}${pop&&!G?' pop':''}">${txt}</span>`;
 
 /* bubbles from the helmet, drifting maths "plankton", bursts for rare answers */
 const fx={c:$('fx'),g:[],boost:0};
@@ -282,11 +293,12 @@ const save=()=>window.claude?.hot?.snapshot?.(()=>S);
 const load=()=>{round=S.seed!=null?makeRound(S.seed):[]};
 const cls=r=>r.ok?'t'+tier(r.pts):'x';
 const prog=()=>`<div class="prog">${round.map((_,i)=>{const r=S.res[i];return`<i${r?` class="${cls(r)}"`:i==S.idx?' class="on"':''}></i>`}).join('')}<span>Question ${S.idx+1} of 7 · ${S.mode=='daily'?'Daily dive':'Practice'}</span></div>`;
-const slate=(html,anim=true)=>{if(anim){app.style.animation='none';app.offsetHeight;app.style.animation=''}app.innerHTML=html};
+const slate=(html,anim=true)=>{if(G){app.style.animation='none';app.innerHTML=html;if(anim)G.from(app.children,{y:18,opacity:0,duration:.45,stagger:.05,ease:'power3.out'});return}
+  if(anim){app.style.animation='none';app.offsetHeight;app.style.animation=''}app.innerHTML=html};
 const sumTo=i=>(S.res||[]).slice(0,i).reduce((s,r)=>s+r.pts,0);
 const surface=()=>{setDepth(0);disc.textContent='?';meter.textContent='0 m';tg.innerHTML=''};
 
-const home=()=>{cancelAnimationFrame(raf);surface();const k=today(),done=ls.get('oddball:'+k),st=streak();
+const home=()=>{cancelAnimationFrame(raf);surface();drawRope(0);const k=today(),done=ls.get('oddball:'+k),st=streak();
   const when=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   slate(`<div class="log"><span>Dive plan</span><span>No. ${dayNo(k)} · ${when}</span></div>
   <h2>Name a number nobody else would.</h2>
@@ -302,7 +314,7 @@ const home=()=>{cancelAnimationFrame(raf);surface();const k=today(),done=ls.get(
 
 const start=(mode,seed)=>{S={phase:'q',mode,seed,idx:0,res:[],day:today()};load();ask()};
 
-const ask=()=>{S.phase='q';save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';
+const ask=()=>{S.phase='q';save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';
   slate(`${prog()}<h2>Name ${p.q}</h2>
   <form id="f" novalidate><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Write a number"><button>Dive</button></form>
   <div class="air" id="air"><span>Air</span><div><b id="ab"></b></div><span id="as">${SECS} s</span></div>`);
@@ -327,19 +339,18 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   slate(`${prog()}<h2>Name ${p.q}</h2><hr>
   <div class="ans ${c}"><small>Your answer</small><strong>${a==null?'—':f(a)}</strong><em class="${c}">${r.ok?'+'+r.pts:'+0'} pts</em></div>
   ${why?`<p class="why">${why}</p>`:''}
-  <div class="bar" aria-hidden="true">${p.order.map(n=>`<i class="t${tier(p.pts.get(n))}${n===a?' me':''}"></i>`).join('')}</div>
-  <div class="ends"><span>Floats: obvious</span><span>${p.n} valid answers</span><span>Sinks: rarest</span></div>
   <div class="row"><span>Most obvious</span><b>${top}</b></div><div class="row"><span>Rarest</span><b>${rare}</b></div>
   <div class="btns"><button id="next">${S.idx<6?'Next question':'Surface and see results'}</button></div>`,false);
   $('next').focus({preventScroll:true});$('next').addEventListener('click',()=>{S.idx++;S.idx<7?ask():end()});
-  const show=()=>{tg.innerHTML=tierTag(c,r.ok?TN[t]:a==null?'Out of air':'Wrong',!snap);if(snap||!r.ok)return;snd.win(t);if(t>=3&&!calm)fx.burst(TC[t],t==4?70:40)};
-  const before=sumTo(S.idx);
+  const show=()=>{tg.innerHTML=tierTag(c,r.ok?TN[t]:a==null?'Out of air':'Wrong',!snap);if(!snap){popTag();if(G&&r.ok)G.fromTo(meter,{scale:1.12},{scale:1,transformOrigin:'left center',duration:.5,ease:'back.out(3)'})}if(snap||!r.ok)return;snd.win(t);if(t>=3&&!calm)fx.burst(TC[t],t==4?70:40)};
+  const before=sumTo(S.idx);drawRope(S.idx+1,!snap);
+  if(G&&!snap){G.from(app.querySelectorAll('.ans,.why,.row,.btns'),{y:14,opacity:0,duration:.4,stagger:.07,delay:.05,ease:'power3.out'});G.from(app.querySelectorAll('.prog i')[S.idx],{scaleX:0,transformOrigin:'left center',duration:.5,ease:'power3.out'})}
   if(!r.ok){setDepth(before,snap);meter.textContent=f(before*10)+' m';if(!snap){snd.wrong();dv.classList.remove('no');dv.offsetWidth;dv.classList.add('no')}show();return}
   setDepth(before+r.pts,snap,!snap);if(!snap)snd.sink();countTo(before*10,(before+r.pts)*10,snap?0:DIVE,show)};
 
 const end=()=>{cancelAnimationFrame(raf);S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
   if(S.mode=='daily'&&!ls.get('oddball:'+S.day))ls.set('oddball:'+S.day,{total,res:S.res});
-  const avg=Math.round(total/7);setDepth(total);disc.textContent=f(total);meter.textContent=f(total*10)+' m';tg.innerHTML=tierTag('t'+tier(avg),'Average: '+TN[tier(avg)],true);
+  const avg=Math.round(total/7);setDepth(total);disc.textContent=f(total);meter.textContent=f(total*10)+' m';tg.innerHTML=tierTag('t'+tier(avg),TN[tier(avg)]+' avg',true);popTag();drawRope(7);
   const grid=S.res.map(r=>r.ok?EM[tier(r.pts)]:'🟥').join(''),k=S.day||today();
   const share=`Oddball ${S.mode=='daily'?'#'+dayNo(k):'(practice)'}: ${total}/700 · ${f(total*10)} m\n${grid}`;
   slate(`<h3>${S.mode=='daily'?"Today's dive":'Practice dive'}</h3><div class="total">${total}<small> / 700 points</small></div>
