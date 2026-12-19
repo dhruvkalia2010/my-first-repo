@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oddball</title>
+<meta name="claude:search" content="Oddball is a daily GCSE maths trivia game where the obvious answer scores least. Each round has seven prompts like 'name a prime between 100 and 200', 25 seconds each, and rarer correct numbers earn more points. It looks like a graph-paper exercise book marked in red pen. A rare-answer number quiz in the spirit of daily puzzle games like Wordle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf4,#0e1530);--grid:light-dark(#d6e3f3,#1c2a55);--ink:light-dark(#1b2560,#e9edff);
+  --muted:light-dark(#56608c,#a3addb);--red:light-dark(#d42a2a,#ff6a5e);--card:light-dark(#ffffff,#141d40);
+  --line:light-dark(#c7d3ea,#2a3870);
+  --t0:light-dark(#8a92a8,#9aa3bd);--t1:light-dark(#2f6fd0,#6ea6ff);--t2:light-dark(#1f8a5a,#4fd394);
+  --t3:light-dark(#7a3fd0,#b48aff);--t4:light-dark(#c98a00,#ffc93d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding-top:28px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font:700 48px/1.05 Kalam,cursive;margin:0}
+h1 span{color:var(--red)}
+header p{margin:0;color:var(--muted)}
+.page{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:20px 0;padding:28px 24px 28px 52px;position:relative;box-shadow:0 2px 0 var(--line)}
+.page::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+h2{font:700 30px/1.15 Kalam,cursive;margin:0 0 12px}
+.q{font:700 clamp(26px,5vw,38px)/1.15 Kalam,cursive;margin:6px 0 18px}
+.q small{display:block;font:15px "Atkinson Hyperlegible",sans-serif;color:var(--muted);margin-bottom:4px}
+.dots{display:flex;gap:8px;margin-bottom:16px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.dots i.on{border-color:var(--ink)}
+.dots i.t0{background:var(--t0);border-color:var(--t0)}.dots i.t1{background:var(--t1);border-color:var(--t1)}.dots i.t2{background:var(--t2);border-color:var(--t2)}
+.dots i.t3{background:var(--t3);border-color:var(--t3)}.dots i.t4{background:var(--t4);border-color:var(--t4)}.dots i.x{background:var(--red);border-color:var(--red)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 180px;font:700 30px Kalam,cursive;color:var(--ink);background:transparent;border:0;border-bottom:3px solid var(--ink);padding:4px 6px;min-height:52px}
+input:focus{outline:none;border-bottom-color:var(--red)}
+button{font:700 17px "Atkinson Hyperlegible",sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--card);cursor:pointer}
+button.alt{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.timer{height:8px;background:var(--line);border-radius:4px;margin:22px 0 6px;overflow:hidden}
+.timer b{display:block;height:100%;background:var(--ink);width:100%}
+.timer.low b{background:var(--red)}
+.secs{font-size:14px;color:var(--muted)}
+.mark{font:700 64px/1 Kalam,cursive;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 6px}
+.mark em{font-style:normal;font-size:30px}
+.tier{font:700 22px Kalam,cursive;padding:2px 14px;border-radius:999px;color:#fff}
+.tier.t0{background:var(--t0)}.tier.t1{background:var(--t1)}.tier.t2{background:var(--t2)}.tier.t3{background:var(--t3)}.tier.t4{background:var(--t4);color:#2a1d00}.tier.x{background:var(--red)}
+.why{color:var(--red);font:700 22px/1.3 Kalam,cursive;margin:4px 0 10px}
+.spread{margin:18px 0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:baseline;margin:6px 0}
+.row span{color:var(--muted);font-size:15px}
+.row b{font:700 22px Kalam,cursive;overflow-wrap:anywhere}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 2px}
+.bar i{flex:1}
+.bar i.t0{background:var(--t0)}.bar i.t1{background:var(--t1)}.bar i.t2{background:var(--t2)}.bar i.t3{background:var(--t3)}.bar i.t4{background:var(--t4)}
+.bar i.me{outline:3px solid var(--ink);outline-offset:-1px;position:relative;z-index:1}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.total{font:700 clamp(56px,12vw,88px)/1 Kalam,cursive;margin:4px 0}
+.total small{font-size:.4em;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+td{padding:8px 6px;border-bottom:1px dashed var(--line);vertical-align:baseline}
+td:nth-child(2){font:700 20px Kalam,cursive;white-space:nowrap}
+td:last-child{text-align:right;white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+ol{padding-left:1.2em}
+.note{font-size:14px;color:var(--muted)}
+.copied{color:var(--t2);font-weight:700;align-self:center}
+footer{padding-bottom:30px;font-size:14px;color:var(--muted)}
+@media(max-width:520px){.page{padding:22px 16px 22px 38px}.page::before{left:24px}h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Odd<span>ball</span></h1>
+  <p>GCSE maths trivia where the obvious answer scores least.</p>
+</header>
+<main><section class="page" id="app" aria-live="polite"><p>Loading…</p></section></main>
+<footer>Rarity is estimated from how obvious a number is: first or last in the list, round, small or famous numbers score low. It isn't based on real players.</footer>
+
+<script>
+{
+/* ---------- maths helpers ---------- */
+const isP=n=>{if(n<2)return false;if(n%2==0)return n==2;for(let d=3;d*d<=n;d+=2)if(n%d==0)return false;return true};
+const nf=n=>{let c=0;for(let d=1;d*d<=n;d++)if(n%d==0)c+=d*d==n?1:2;return c};
+const ds=n=>String(Math.abs(n)).split('').reduce((a,b)=>a+ +b,0);
+const isSq=n=>n>=0&&Number.isInteger(Math.sqrt(n));
+const isCube=n=>n>0&&Math.round(Math.cbrt(n))**3===n;
+const isTri=n=>n>0&&isSq(8*n+1);
+const isPow=(n,b)=>{if(n<1)return false;while(n%b==0)n/=b;return n==1};
+const isPal=n=>{const s=String(n);return s==[...s].reverse().join('')};
+const FIB=new Set([1,2]);{let a=1,b=2;while(b<1e6){[a,b]=[b,a+b];FIB.add(b)}}
+const isHyp=n=>{for(let a=1;a<n;a++){const b=Math.sqrt(n*n-a*a);if(b>a&&Number.isInteger(b))return true}return false};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const smallF=n=>{for(let d=2;d*d<=n;d++)if(n%d==0)return d;return 0};
+const sup=n=>String(n).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]);
+const f=n=>n.toLocaleString('en-GB');
+
+/* ---------- seeded random ---------- */
+const rng=seed=>{let a=seed>>>0;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  r.int=(x,y)=>x+Math.floor(r()*(y-x+1));r.pick=a=>a[Math.floor(r()*a.length)];return r};
+const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+
+/* ---------- question bank (GCSE) ---------- */
+const B=[
+r=>{const lo=r.pick([100,200,300,400,500]);return{q:`a prime number between ${lo} and ${lo+100}`,lo,hi:lo+100,ok:isP}},
+r=>{const[lo,hi]=r.pick([[100,1000],[200,2000],[1000,5000],[500,3000]]);return{q:`a square number between ${f(lo)} and ${f(hi)}`,lo,hi,ok:isSq}},
+r=>({q:`a cube number less than 10,000`,lo:1,hi:9999,ok:isCube}),
+r=>{const k=r.pick([7,8,9,11,12,13,14,15,17]);return{q:`a multiple of ${k} between 100 and 300`,lo:100,hi:300,ok:n=>n%k==0}},
+r=>{const N=r.pick([360,480,600,720,840,1260]);return{q:`a factor of ${N}`,lo:1,hi:N,ok:n=>N%n==0}},
+r=>{const[a,b]=r.pick([[4,6],[6,8],[6,10],[8,12],[9,12],[10,15],[12,18]]);return{q:`a common multiple of ${a} and ${b} under 300`,lo:1,hi:299,ok:n=>n%a==0&&n%b==0}},
+r=>{const N=r.pick([30,42,66,70,105]);return{q:`a number from 2 to 60 whose HCF with ${N} is 1`,lo:2,hi:60,ok:n=>gcd(n,N)==1}},
+r=>({q:`a triangular number up to 1,000`,lo:1,hi:1000,ok:isTri}),
+r=>{const a=r.pick([3,4,6,7,9,11]),b=r.pick([-5,-4,-2,-1,1,2,3,5]);return{q:`a term of the sequence with nth term ${a}n ${b<0?'−':'+'} ${Math.abs(b)}, between 100 and 300`,lo:100,hi:300,ok:n=>(n-b)%a==0&&(n-b)/a>=1}},
+r=>{const c=r.pick([-1,1,2,3,4,5,10]);return{q:`a term of the sequence with nth term n² ${c<0?'−':'+'} ${Math.abs(c)}, under 1,000`,lo:1,hi:999,ok:n=>n-c>0&&isSq(n-c)}},
+r=>({q:`the interior angle of a regular polygon, in degrees (whole numbers only)`,lo:60,hi:179,ok:a=>360%(180-a)==0&&360/(180-a)>=3}),
+r=>({q:`the exterior angle of a regular polygon, in degrees (whole numbers only)`,lo:1,hi:120,ok:a=>360%a==0}),
+r=>({q:`the hypotenuse of a right-angled triangle with whole-number sides, under 100`,lo:5,hi:99,ok:isHyp}),
+r=>({q:`a power of 2 under a million`,lo:1,hi:999999,ok:n=>isPow(n,2)}),
+r=>({q:`a power of 3 under 100,000`,lo:1,hi:99999,ok:n=>isPow(n,3)}),
+r=>({q:`a whole number d from 2 to 200 where 1/d is a terminating decimal`,lo:2,hi:200,ok:n=>{while(n%2==0)n/=2;while(n%5==0)n/=5;return n==1}}),
+r=>{const a=r.pick([2,3,4,5]),b=r.pick([-7,-5,-3,4,6,9]),c=r.int(30,80),x0=Math.floor((c-b)/a)+1,U=x0+r.int(15,40);
+  return{q:`a whole number x where ${a}x ${b<0?'−':'+'} ${Math.abs(b)} > ${c} and x < ${U}`,lo:x0-5,hi:U-1,ok:n=>a*n+b>c&&n<U}},
+r=>{const p=r.int(4,9),q=p+r.int(2,4);return{q:`a whole number whose square root is between ${p} and ${q}`,lo:p*p,hi:q*q,ok:n=>n>p*p&&n<q*q}},
+r=>{const S=r.int(6,14);return{q:`a 3-digit number whose digits add up to ${S}`,lo:100,hi:999,ok:n=>ds(n)==S}},
+r=>({q:`a 3-digit palindrome`,lo:100,hi:999,ok:isPal}),
+r=>({q:`a number under 100 with exactly 4 factors`,lo:1,hi:99,ok:n=>nf(n)==4}),
+r=>({q:`a number under 1,000 with exactly 3 factors`,lo:1,hi:999,ok:n=>nf(n)==3}),
+r=>({q:`a number from 1 to 100 with an odd number of factors`,lo:1,hi:100,ok:n=>nf(n)%2==1}),
+r=>({q:`a Fibonacci number under 10,000`,lo:1,hi:9999,ok:n=>FIB.has(n)}),
+r=>({q:`a leap year from 1900 to 2100`,lo:1900,hi:2100,ok:y=>y%4==0&&(y%100!=0||y%400==0)}),
+r=>({q:`a prime under 200 that has a "twin" (another prime 2 away)`,lo:2,hi:199,ok:p=>isP(p)&&(isP(p-2)||isP(p+2))}),
+r=>({q:`a number under 100 that is the product of two different primes`,lo:1,hi:99,ok:n=>{const d=smallF(n);return d>0&&isP(n/d)&&n/d!=d}}),
+r=>({q:`a number under 500 whose only prime factors are 2 and 3 (it must use both)`,lo:6,hi:499,ok:n=>{if(n%2||n%3)return false;while(n%2==0)n/=2;while(n%3==0)n/=3;return n==1}}),
+r=>({q:`a 3-digit multiple of 9 with no repeated digits`,lo:100,hi:999,ok:n=>n%9==0&&new Set(String(n)).size==3}),
+r=>{const[lo,hi]=r.pick([[1000,1000000],[100,100000]]);return{q:`a whole number n where 2ⁿ is between ${f(lo)} and ${f(hi)}`,lo:0,hi:30,ok:n=>2**n>lo&&2**n<hi}},
+r=>({q:`a 2-digit number that is a multiple of the sum of its digits`,lo:10,hi:99,ok:n=>n%ds(n)==0}),
+];
+
+/* ---------- rarity model ---------- */
+const FAMOUS=new Set([1,2,3,5,7,10,12,13,17,21,23,24,42,50,64,69,99,100,101,111,121,123,144,169,180,200,225,256,300,360,365,420,500,666,777,999,1000,1024,1729,2000,2020,2024,2025,2026,2048,4096,9999,10000]);
+const salience=(n,i,L)=>{let s=4.5*Math.exp(-i/1.6)+2*Math.exp(-(L-1-i)/1.2);
+  if(n%100==0)s+=2.5;else if(n%10==0)s+=1.5;else if(n%5==0)s+=.6;
+  if(FAMOUS.has(n))s+=2;if(n>10&&new Set(String(n)).size==1)s+=1.5;
+  if('0123456789'.includes(String(n))&&n>99)s+=.8;s+=1.2*Math.exp(-Math.abs(n)/15);
+  return s+(hash(n)%1000)/3000};
+const build=(t,seed)=>{const p=t(rng(seed)),v=[];for(let n=p.lo;n<=p.hi;n++)if(p.ok(n))v.push(n);
+  const L=v.length,order=v.map((n,i)=>[n,salience(n,i,L)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  p.pts=new Map(order.map((n,r)=>[n,Math.round(10+90*(r/(L-1))**.85)]));p.order=order;p.n=L;return p};
+const tier=p=>p<30?0:p<55?1:p<75?2:p<92?3:4;
+const TN=['Obvious','Common','Uncommon','Rare','Legendary'],EM=['⬜','🟦','🟩','🟪','🟨'];
+
+const makeRound=seed=>{const r=rng(seed),idx=[...B.keys()],out=[];
+  while(out.length<7&&idx.length){const k=idx.splice(Math.floor(r()*idx.length),1)[0],p=build(B[k],seed+k*7919);if(p.n>=6)out.push(p)}return out};
+
+/* ---------- dates & storage ---------- */
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dayNo=k=>Math.round((Date.UTC(...k.split('-').map((x,i)=>i==1?x-1:+x))-Date.UTC(2026,11,1))/864e5)+1;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const streak=()=>{let s=0,d=new Date();for(;;){const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;if(!ls.get('oddball:'+k))break;s++;d.setDate(d.getDate()-1)}return s};
+
+/* ---------- game state ---------- */
+let S={phase:'home'},round=[],raf=0,deadline=0;
+const SECS=25,$=id=>document.getElementById(id),app=$('app');
+const save=()=>window.claude?.hot?.snapshot?.(()=>S);
+const load=()=>{round=S.seed!=null?makeRound(S.seed):[]};
+
+const dots=()=>`<div class="dots">${round.map((_,i)=>{const r=S.res[i];return`<i class="${r?(r.ok?'t'+tier(r.pts):'x'):i==S.idx?'on':''}"></i>`}).join('')}</div>`;
+
+const home=()=>{cancelAnimationFrame(raf);const k=today(),done=ls.get('oddball:'+k),st=streak();
+  app.innerHTML=`<h2>How to play</h2><ol><li>You get 7 maths prompts and 25 seconds for each.</li><li>Type one correct whole number.</li><li>Obvious answers score 10. Rare ones score up to 100.</li></ol>
+  <p>Saying <b>2</b> for "a prime under 100" is right, but everyone says it. <b>89</b> is the kind of answer that wins.</p>
+  ${done?`<p><b>You've played today's round: ${done.total}/700.</b> Come back tomorrow, or practise.</p>`:''}
+  ${st?`<p class="note">Streak: ${st} day${st>1?'s':''}</p>`:''}
+  <div class="btns">${done?`<button id="see">See today's results</button>`:`<button id="daily">Play today's round</button>`}<button class="alt" id="prac">Practice round</button></div>`;
+  $('daily')?.addEventListener('click',()=>start('daily',hash('oddball'+k)));
+  $('see')?.addEventListener('click',()=>{S={phase:'end',mode:'daily',seed:hash('oddball'+k),idx:7,res:done.res};load();end()});
+  $('prac').addEventListener('click',()=>start('practice',Math.floor(Math.random()*2**31)))};
+
+const start=(mode,seed)=>{S={phase:'q',mode,seed,idx:0,res:[],day:today()};load();ask()};
+
+const ask=()=>{S.phase='q';save();const p=round[S.idx];
+  app.innerHTML=`${dots()}<div class="q"><small>Question ${S.idx+1} of 7 · ${S.mode=='daily'?'Daily':'Practice'}</small>Name ${p.q}</div>
+  <form id="f" novalidate><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Your number"><button>Submit</button></form>
+  <div class="timer" id="tm"><b id="tb"></b></div><div class="secs" id="ts">${SECS} seconds</div>`;
+  $('ans').focus();
+  $('f').addEventListener('submit',e=>{e.preventDefault();const raw=$('ans').value.replace(/[,\s]/g,'').replace('−','-');if(!/^-?\d+$/.test(raw)){$('ans').value='';$('ans').placeholder='Whole numbers only';return}answer(+raw)});
+  deadline=performance.now()+SECS*1000;cancelAnimationFrame(raf);
+  const tick=()=>{const left=Math.max(0,deadline-performance.now());$('tb').style.width=left/SECS/10+'%';$('ts').textContent=Math.ceil(left/1000)+' seconds';$('tm').classList.toggle('low',left<6000);
+    if(left<=0)answer(null);else raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+
+const facts=n=>{if(n<2)return'';if(isP(n))return`${f(n)} is prime.`;const d=smallF(n);return`${f(n)} = ${d} × ${f(n/d)}.`};
+
+const answer=a=>{cancelAnimationFrame(raf);const p=round[S.idx],ok=a!=null&&p.ok(a)&&a>=p.lo&&a<=p.hi,pts=ok?p.pts.get(a):0;
+  S.res.push({a,ok,pts});S.phase='reveal';save();reveal()};
+
+const reveal=()=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a;
+  const why=a==null?"Time's up.":r.ok?'':(a<p.lo||a>p.hi)?`${f(a)} is out of range.`:`${f(a)} doesn't fit. ${facts(a)}`;
+  const top=p.order.slice(0,3).map(f).join(', '),rare=p.order.slice(-3).reverse().map(f).join(', ');
+  app.innerHTML=`${dots()}<div class="q"><small>Question ${S.idx+1} of 7</small>Name ${p.q}</div>
+  ${r.ok?`<div class="mark">${f(a)} <em>+${r.pts}</em> <span class="tier t${t}">${TN[t]}</span></div>`:`<div class="mark">${a==null?'—':f(a)} <em>+0</em> <span class="tier x">Wrong</span></div><div class="why">${why}</div>`}
+  <div class="spread"><div class="bar" aria-hidden="true">${p.order.map(n=>`<i class="t${tier(p.pts.get(n))}${n===a?' me':''}"></i>`).join('')}</div>
+  <div class="ends"><span>most obvious</span><span>${p.n} valid answers</span><span>rarest</span></div></div>
+  <div class="row"><span>Most obvious</span><b>${top}</b></div><div class="row"><span>Rarest</span><b>${rare}</b></div>
+  <div class="btns"><button id="next">${S.idx<6?'Next question':'See results'}</button></div>`;
+  $('next').focus();$('next').addEventListener('click',()=>{S.idx++;S.idx<7?ask():end()})};
+
+const end=()=>{cancelAnimationFrame(raf);S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0);
+  if(S.mode=='daily'&&!ls.get('oddball:'+S.day))ls.set('oddball:'+S.day,{total,res:S.res});
+  const grid=S.res.map(r=>r.ok?EM[tier(r.pts)]:'🟥').join(''),k=S.day||today();
+  const share=`Oddball ${S.mode=='daily'?'#'+dayNo(k):'(practice)'} ${total}/700\n${grid}`;
+  app.innerHTML=`<h2>${S.mode=='daily'?"Today's round":'Practice round'}</h2><div class="total">${total}<small> / 700</small></div>
+  <table><tbody>${round.map((p,i)=>{const r=S.res[i];return`<tr><td>${p.q[0].toUpperCase()+p.q.slice(1)}</td><td>${r.a==null?'—':f(r.a)}</td><td><span class="tier ${r.ok?'t'+tier(r.pts):'x'}">${r.ok?'+'+r.pts:'0'}</span></td></tr>`}).join('')}</tbody></table>
+  <div class="btns"><button id="copy">Copy result</button><button class="alt" id="again">Practice round</button><button class="alt" id="home">Home</button><span class="copied" id="cp"></span></div>`;
+  $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(share);$('cp').textContent='Copied'}catch{$('cp').textContent=share}});
+  $('again').addEventListener('click',()=>start('practice',Math.floor(Math.random()*2**31)));
+  $('home').addEventListener('click',()=>{S={phase:'home'};save();home()})};
+
+const boot=d=>{if(d&&d.phase&&d.phase!='home'&&d.seed!=null){S=d;load();({q:ask,reveal,end})[S.phase]?.()}else home()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+
+/* exposed for tests */
+window.__oddball={B,build,makeRound};
+}
+</script>
+</body>
+</html>
