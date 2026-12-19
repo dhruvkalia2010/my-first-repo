@@ -143,27 +143,52 @@ td .tier{font-size:18px;padding:1px 10px 1px 8px;white-space:nowrap}
 .rv .fl{margin:12px 0 0;font:500 19px/1.35 var(--text);color:rgba(244,235,214,.82);font-style:italic}
 .rv .work{margin:8px 0 0;font:700 18px/1.3 var(--text);color:rgba(244,235,214,.6);letter-spacing:.02em}
 .bare .btns{justify-content:center;align-items:center;margin-top:28px}
-.bare #next{background:var(--cream);color:var(--ink);border-color:var(--cream);letter-spacing:.08em;padding:0 34px}
-.bare #next:hover{background:var(--t4);border-color:var(--t4)}
+.bare .btns button:not(.link){background:var(--cream);color:var(--ink);border-color:var(--cream);letter-spacing:.08em;padding:0 34px}
+.bare .btns button:not(.link):hover{background:var(--t4);border-color:var(--t4)}
 button.link{background:none;border:0;box-shadow:none;color:var(--cream);padding:0 10px;min-height:44px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(244,235,214,.4)}
 button.link:hover{background:none;translate:none;box-shadow:none;text-decoration-color:var(--t4);color:var(--t4)}
 /* answer log dialog */
 dialog.logd{position:fixed;inset:0;margin:auto;height:fit-content;width:min(640px,94vw);max-height:86vh;overflow:auto;padding:28px 30px;color:var(--ink);animation:none}
 dialog.logd::backdrop{background:rgba(3,14,24,.6);backdrop-filter:blur(3px)}
-.lg-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .lg-top h3{margin:0;font:900 34px/1 var(--stencil)}
 .lg-top .x{min-height:40px;width:40px;padding:0;border-radius:50%;font-size:18px;box-shadow:none}
 .lg-q{margin:6px 0 16px;color:var(--muted);font-size:18px}
-.logd section{border-top:2px solid var(--ink);padding:10px 0 12px}
-.logd h4{margin:0 0 8px;display:flex;align-items:center;gap:10px;font:800 22px/1 var(--stencil)}
-.logd h4 i{width:14px;height:14px;background:var(--c);border:1.5px solid var(--ink)}
-.logd h4 span{margin-left:auto;font-size:17px;color:var(--muted)}
-.logd section p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
-.logd section b{font:800 18px/1 var(--stencil);padding:5px 9px;border-radius:3px;background:color-mix(in srgb,var(--c) 30%,transparent)}
-.logd section.t4 b,.logd section.t3 b{background:var(--c)}
-.logd section b.me{outline:3px solid var(--ink);outline-offset:1px}
-.logd section em{align-self:center;font-style:normal;color:var(--muted);font-size:16px;margin-left:4px}
+:is(.logd,.all) section{border-top:2px solid var(--ink);padding:10px 0 12px}
+:is(.logd,.all) h4{margin:0 0 8px;display:flex;align-items:center;gap:10px;font:800 22px/1 var(--stencil)}
+:is(.logd,.all) h4 i{width:14px;height:14px;background:var(--c);border:1.5px solid var(--ink)}
+:is(.logd,.all) h4 span{margin-left:auto;font-size:17px;color:var(--muted)}
+:is(.logd,.all) section p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+:is(.logd,.all) section b{font:800 18px/1 var(--stencil);padding:5px 9px;border-radius:3px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+:is(.logd,.all) section.t4 b,:is(.logd,.all) section.t3 b{background:var(--c)}
+:is(.logd,.all) section b.me{outline:3px solid var(--ink);outline-offset:1px}
+:is(.logd,.all) section em{align-self:center;font-style:normal;color:var(--muted);font-size:16px;margin-left:4px}
+
+.home .kick{font:700 17px/1.3 var(--text);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,235,214,.82);margin:0 0 16px;text-shadow:0 1px 3px rgba(0,10,20,.8)}
+.home h2{font:900 clamp(46px,5.2vw,72px)/.98 var(--stencil);color:var(--cream);margin:0 0 18px;text-shadow:0 3px 10px rgba(0,16,30,.55)}
+.home .btns{margin-top:30px}.home #daily{font-size:24px;min-height:60px;padding:0 44px}
+button.link.ink{color:var(--t2);font-size:inherit;min-height:0;padding:0;text-decoration-color:rgba(46,127,168,.4)}button.link.ink:hover{color:var(--ink);text-decoration-color:var(--ink)}
+
+/* end-of-dive log: one row per question, open it to see every answer */
+.dlog{margin-top:16px;border-top:2px solid var(--ink)}
+.dh,.dlog summary{display:grid;grid-template-columns:28px minmax(0,1fr) auto 64px;gap:12px;align-items:center}
+.dh{padding:8px 4px;font:800 15px var(--stencil);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(23,34,46,.2)}
+.dh span:nth-child(3),.dh span:last-child{text-align:right}
+.dlog details{border-bottom:1px solid rgba(23,34,46,.15)}
+.dlog summary{list-style:none;cursor:pointer;padding:10px 4px;transition:background-color .15s}.dlog summary::-webkit-details-marker{display:none}
+.dlog summary:hover{background:rgba(46,127,168,.09)}
+.dlog .n{font:900 20px var(--stencil);color:var(--muted)}
+.dlog .q{font-size:17px;line-height:1.25}
+.dlog summary b{font:900 24px var(--stencil);white-space:nowrap;text-align:right}
+.dlog summary .tier{font-size:18px;padding:1px 10px 1px 8px;justify-self:end}
+.dlog details[open] summary{background:rgba(46,127,168,.07)}
+.dlog details[open] .n{color:var(--ink)}
+.dlog .all{padding:2px 4px 14px 44px}
+.dlog .all .why{font-size:17px;margin:4px 0 6px}
+.all section{border-top:1px dashed rgba(23,34,46,.3)!important;padding:8px 0!important}
+.all h4{font-size:18px!important}.all section b{font-size:16px!important;padding:4px 7px!important}
 @media(max-width:860px){
+  .dh,.dlog summary{grid-template-columns:22px minmax(0,1fr) auto 52px;gap:8px}.dlog .q{font-size:15px}.dlog .all{padding-left:4px}
   .slate.bare{background:rgba(3,17,28,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:22px 16px}.rv h2{font-size:44px}
   .emblem{width:46px;height:46px}.eq{font-size:16px;max-width:200px}#ruler b{font-size:15px}
   .wrap{padding:16px 12px 20px}
@@ -394,23 +419,28 @@ const eq=(n,hi)=>{const res=(S.res||[]).slice(0,n);$('eq').innerHTML=res.length<
 /* prime factorisation with index notation, e.g. 264 = 2³ × 3 × 11 */
 const pf=n=>{if(n<2)return'';const out=[];let m=n;for(let p=2;p*p<=m;p++){let k=0;while(m%p==0){m/=p;k++}if(k)out.push(p+(k>1?sup(k):''))}if(m>1)out.push(m);return out.length==1&&!out[0].toString().match(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/)?`${f(n)} is prime`:`${f(n)} = ${out.join(' × ')}`};
 
-const home=()=>{cancelAnimationFrame(raf);app.classList.remove('bare');surface();drawRope(0);const k=today(),done=ls.get('oddball:'+k),st=streak();
-  const when=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-  slate(`<div class="log"><span>Dive plan</span><span>No. ${dayNo(k)} · ${when}</span></div>
-  <h2>Name a number nobody else would.</h2>
+const modal=html=>{const d=$('log');d.innerHTML=html;d.showModal();d.querySelector('.x')?.focus();if(G)G.from(d,{y:30,opacity:0,duration:.35,ease:'power3.out'});return d};
+const howTo=()=>{const d=modal(`<form method="dialog" class="lg-top"><h3>How it works</h3><button class="x" aria-label="Close">✕</button></form>
   <ol class="plan"><li><b>1</b><span>Seven maths questions<small>25 seconds of air for each</small></span></li>
-  <li><b>2</b><span>Write one whole number on the slate<small>it has to be correct to leave the surface</small></span></li>
+  <li><b>2</b><span>Write one whole number<small>it has to be correct to leave the surface</small></span></li>
   <li><b>3</b><span>The diver carries it down<small>obvious answers stay shallow, rare ones sink deep. Up to 100 points (1,000 m) each</small></span></li></ol>
   <table class="depths"><caption>Depth table</caption><tbody>${TN.map((n,i)=>`<tr class="t${i}"><td><span class="sw"><i></i></span>${n}</td><td>${PTS[i]} pts · ${f(PTS[i]*10)} m</td></tr>`).join('')}</tbody></table>
-  ${done?`<p class="logged">Logged today: <b>${done.total} points</b> (${f(done.total*10)} m). Come back tomorrow, or practise.</p>`:''}${st?`<p class="hint">Streak: ${st} day${st>1?'s':''} in a row</p>`:''}
-  <div class="btns">${done?`<button id="see">See today's dive</button>`:`<button id="daily">Start today's dive</button>`}<button class="alt" id="prac">Practice dive</button></div>`);
-  $('daily')?.addEventListener('click',()=>start('daily',hash('oddball'+k)));
-  $('see')?.addEventListener('click',()=>{S={phase:'end',mode:'daily',seed:hash('oddball'+k),idx:7,res:done.res,day:k};load();end()});
-  $('prac').addEventListener('click',()=>start('practice',Math.floor(Math.random()*2**31)))};
+  <p class="hint">A new dive every day. Want a warm-up? <button class="link ink" id="prac">Try a practice dive</button></p>`);
+  d.querySelector('#prac').addEventListener('click',()=>{d.close();start('practice',Math.floor(Math.random()*2**31))})};
+
+const home=()=>{cancelAnimationFrame(raf);app.classList.add('bare','home');surface();drawRope(0);const k=today(),done=ls.get('oddball:'+k),st=streak();
+  const when=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  slate(`<p class="kick">Daily dive No. ${dayNo(k)} · ${when}</p>
+  <h2>Name a number<br>nobody else would.</h2>
+  ${done?`<p class="kick">Today: ${done.total} pts · ${f(done.total*10)} m${st?` · ${st}-day streak`:''}</p>`:st?`<p class="kick">${st}-day streak</p>`:''}
+  <div class="btns">${done?`<button id="see">See today's dive</button>`:`<button id="daily">Dive ▼</button>`}<button class="link" id="how">How it works</button></div>`);
+  $('daily')?.addEventListener('click',()=>{app.classList.remove('home');start('daily',hash('oddball'+k))});
+  $('see')?.addEventListener('click',()=>{app.classList.remove('home');S={phase:'end',mode:'daily',seed:hash('oddball'+k),idx:7,res:done.res,day:k};load();end()});
+  $('how').addEventListener('click',howTo)};
 
 const start=(mode,seed)=>{S={phase:'q',mode,seed,idx:0,res:[],day:today()};load();ask()};
 
-const ask=()=>{S.phase='q';app.classList.remove('bare');save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';eq(S.idx);
+const ask=()=>{S.phase='q';app.classList.remove('bare','home');save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';eq(S.idx);
   slate(`${prog()}<h2>Name ${p.q}</h2>
   <form id="f" novalidate><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Write a number"><button>Dive</button></form>
   <div class="air" id="air"><span>Air</span><div><b id="ab"></b></div><span id="as">${SECS} s</span></div>`);
@@ -431,13 +461,11 @@ const answer=a=>{cancelAnimationFrame(raf);const p=round[S.idx],ok=a!=null&&a>=p
 /* one line per tier, Krillion-style: say what the answer means, nothing else */
 const FLAV=['The number everyone reaches for first.','Plenty of divers wrote that one too.','Off the beaten number line.','Hardly anyone thought of that.','One in a million. Possibly literally.'];
 /* every valid answer for a question, grouped by tier: the "answer log" */
-const logHtml=(p,mine)=>{const g=[[],[],[],[],[]];for(const n of p.order)g[tier(p.pts.get(n))].push(n);
-  return`<form method="dialog" class="lg-top"><h3>Answer log</h3><button class="x" aria-label="Close">✕</button></form><p class="lg-q">Name ${p.q}</p>
-  ${[4,3,2,1,0].filter(t=>g[t].length).map(t=>{const list=g[t].slice().reverse(),cap=t>=3?list.length:48,more=list.length-cap;
-    return`<section class="t${t}"><h4><i></i>${TN[t]}<span>${PTS[t]} pts · ${g[t].length} answer${g[t].length>1?'s':''}</span></h4><p>${list.slice(0,cap).map(n=>`<b${n===mine?' class="me"':''}>${f(n)}</b>`).join('')}${more>0?`<em>+${f(more)} more</em>`:''}</p></section>`}).join('')}`};
+const tierLists=(p,mine)=>{const g=[[],[],[],[],[]];for(const n of p.order)g[tier(p.pts.get(n))].push(n);
+  return[4,3,2,1,0].filter(t=>g[t].length).map(t=>{const list=g[t].slice().reverse(),cap=t>=3?list.length:40,more=list.length-cap;
+    return`<section class="t${t}"><h4><i></i>${TN[t]}<span>${PTS[t]} pts · ${g[t].length}</span></h4><p>${list.slice(0,cap).map(n=>`<b${n===mine?' class="me"':''}>${f(n)}</b>`).join('')}${more>0?`<em>+${f(more)} more</em>`:''}</p></section>`}).join('')};
 $('log').addEventListener('click',e=>{const d=e.currentTarget,b=d.getBoundingClientRect();if(e.target==d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))d.close()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&$('log').open){e.preventDefault();$('log').close()}});
-const openLog=()=>{const p=round[S.idx],d=$('log');d.innerHTML=logHtml(p,S.res[S.idx]?.a);d.showModal();d.querySelector('.x').focus();if(G)G.from(d,{y:30,opacity:0,duration:.35,ease:'power3.out'})};
 
 const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cls(r);
   const why=a==null?"Out of air. Time's up.":r.ok?'':(a<p.lo||a>p.hi)?`${f(a)} is out of range.`:`${f(a)} doesn't fit. ${facts(a)}`;
@@ -447,8 +475,8 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   <strong>${a==null?'—':'“'+f(a)+'”'}</strong>
   <p class="pts">${r.ok?`+${r.pts} pts <span>·</span> sink ${f(r.pts*10)} m`:'+0 pts <span>·</span> no dive'}</p>
   <p class="fl">${r.ok?FLAV[t]:why}</p>${r.ok&&a>1&&a<1e7?`<p class="work">${pf(a)}</p>`:''}</div>
-  <div class="btns"><button id="next">${S.idx<6?'Descend ▼':'Surface ▲'}</button><button class="link" id="all">All answers</button></div>`,false);
-  $('next').focus({preventScroll:true});$('next').addEventListener('click',()=>{app.classList.remove('bare');S.idx++;S.idx<7?ask():end()});$('all').addEventListener('click',openLog);
+  <div class="btns"><button id="next">${S.idx<6?'Descend ▼':'Surface ▲'}</button></div>`,false);
+  $('next').focus({preventScroll:true});$('next').addEventListener('click',()=>{app.classList.remove('bare','home');S.idx++;S.idx<7?ask():end()});
   const parts=app.querySelectorAll('.rv>*,.btns');
   const show=()=>{eq(S.idx+1,r.ok);
     if(!snap){if(G)G.fromTo(parts,{y:16,opacity:0},{y:0,opacity:1,duration:.5,stagger:.09,ease:'power3.out'});else parts.forEach(e=>e.style.opacity=1);
@@ -460,14 +488,15 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   if(!r.ok){setDepth(before,snap);meter.textContent=f(before*10)+' m';if(!snap){snd.wrong();dv.classList.remove('no');dv.offsetWidth;dv.classList.add('no')}show();return}
   setDepth(before+r.pts,snap,!snap);if(!snap)snd.sink();countTo(before*10,(before+r.pts)*10,snap?0:DIVE,show)};
 
-const end=()=>{cancelAnimationFrame(raf);app.classList.remove('bare');S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
+const end=()=>{cancelAnimationFrame(raf);app.classList.remove('bare','home');S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
   if(S.mode=='daily'&&!ls.get('oddball:'+S.day))ls.set('oddball:'+S.day,{total,res:S.res});
   const avg=Math.round(total/7);setDepth(total);disc.textContent=f(total);meter.textContent=f(total*10)+' m';tg.innerHTML=tierTag('t'+tier(avg),TN[tier(avg)]+' avg',true);popTag();drawRope(7);eq(7);
   const grid=S.res.map(r=>r.ok?EM[tier(r.pts)]:'🟥').join(''),k=S.day||today();
   const share=`Oddball ${S.mode=='daily'?'#'+dayNo(k):'(practice)'}: ${total}/700 · ${f(total*10)} m\n${grid}`;
   slate(`<h3>${S.mode=='daily'?"Today's dive":'Practice dive'}</h3><div class="total">${total}<small> / 700 points</small></div>
   <p class="hint">You dived ${f(total*10)} m in total. Deepest single answer: ${f(best*10)} m</p>
-  <table><tbody>${round.map((p,i)=>{const r=S.res[i];return`<tr><td>${p.q[0].toUpperCase()+p.q.slice(1)}</td><td>${r.a==null?'—':f(r.a)}</td><td>${tierTag(cls(r),r.ok?r.pts:'0')}</td></tr>`}).join('')}</tbody></table>
+  <div class="dlog"><div class="dh"><span>#</span><span>Question</span><span>You</span><span>Pts</span></div>${round.map((p,i)=>{const r=S.res[i];return`<details class="${cls(r)}"><summary><span class="n">${i+1}</span><span class="q">${p.q[0].toUpperCase()+p.q.slice(1)}</span><b>${r.a==null?'—':f(r.a)}</b>${tierTag(cls(r),r.ok?r.pts:'0')}</summary><div class="all">${r.ok?'':`<p class="why">${r.a==null?'Out of air.':f(r.a)+" didn't count."}</p>`}${tierLists(p,r.a)}</div></details>`}).join('')}</div>
+  <p class="hint">Tap a question to see every answer, rarest first.</p>
   <div class="btns"><button id="copy">Copy result</button><button class="alt" id="again">Practice dive</button><button class="alt" id="home">Home</button><span class="copied" id="cp"></span></div>`);
   if(total>=450&&!calm)setTimeout(()=>fx.burst(TC[4],80),300);
   $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(share);$('cp').textContent='';requestAnimationFrame(()=>$('cp').textContent='Copied ✓')}catch{$('cp').textContent=share}});
