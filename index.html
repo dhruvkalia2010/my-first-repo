@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:19px/1.45 var(--text);overflow-x:clip;min-height:100vh;background:#04121c}
 #sea{position:fixed;left:0;top:0;width:var(--w);height:calc(var(--w) * 1.7778);z-index:-2;display:block;
-  transform:translateY(calc(var(--d) * (100vh - var(--w) * 1.7778)));transition:transform 1.9s cubic-bezier(.4,.05,.2,1)}
+  transform:translateY(calc(var(--d) * (100vh - var(--w) * 1.7778)));transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .wrap{min-height:100vh;display:flex;flex-direction:column;padding:24px 4vw 28px max(16vw,120px)}
 header{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -32,22 +32,22 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap
 .diver{--dw:clamp(150px,21vw,312px);width:var(--dw);position:relative;flex:none;animation:bob 3.2s ease-in-out infinite}
 .diver img{width:100%;display:block}
 .diver b{position:absolute;left:49.7%;top:53%;transform:translate(-50%,-50%);width:28%;text-align:center;font:900 calc(var(--dw)*.095)/1 var(--stencil);color:var(--ink);overflow-wrap:anywhere}
-.diver.sink{animation:sink 1.9s ease-in-out}
+.diver.sink{animation:sink 1.3s ease-in-out}
 .diver.no{animation:no .5s}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
 @keyframes sink{20%{transform:translateY(18px) rotate(8deg)}60%{transform:translateY(10px) rotate(6deg)}}
 @keyframes no{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
 .read{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .read strong{font:900 clamp(48px,6vw,104px)/.9 var(--stencil);white-space:nowrap;color:var(--cream);text-shadow:0 3px 10px rgba(0,16,30,.5)}
-.tier{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 12px;border-radius:3px;font:800 26px/1.2 var(--stencil);background:var(--c);color:var(--ink)}
+.tier{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 12px;border-radius:3px;font:800 26px/1.2 var(--stencil);background:var(--c);color:var(--ink)}
 .tier::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.85}
 .tier.t2{color:var(--cream)}
 .tier.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 .t0{--c:var(--t0)}.t1{--c:var(--t1)}.t2{--c:var(--t2)}.t3{--c:var(--t3)}.t4{--c:var(--t4)}.x{--c:var(--bad)}
-.slate{position:relative;background:var(--slate);border:6px solid var(--edge);border-radius:14px;padding:40px 40px 34px;box-shadow:0 18px 40px rgba(2,16,26,.45);animation:in .5s ease-out}
+.slate{position:relative;background:var(--slate);border:6px solid var(--edge);border-radius:14px;padding:40px 40px 34px;box-shadow:0 18px 40px rgba(2,16,26,.45);animation:in .25s ease-out}
 .slate{background:radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),radial-gradient(circle,#c9c0ac 0 5px,#9e957f 5.5px 6.5px,transparent 7px),var(--slate);background-repeat:no-repeat;background-size:16px 16px;background-position:8px 8px,right 8px top 8px,left 8px bottom 8px,right 8px bottom 8px}
-@keyframes in{from{opacity:0;transform:translateY(16px) rotate(.6deg)}}
+@keyframes in{from{opacity:.2}}
 .slate h2{font:800 clamp(32px,3.6vw,42px)/1.08 var(--text);margin:0 0 20px}
 .slate h3{font:800 28px/1.1 var(--text);margin:0 0 12px}
 .prog{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;font-weight:600;font-size:17px;color:var(--muted)}
@@ -209,7 +209,8 @@ const salience=(n,i,L)=>{let s=4.5*Math.exp(-i/1.6)+2*Math.exp(-(L-1-i)/1.2);
   return s+(hash(n)%1000)/3000};
 const build=(t,seed)=>{const p=t(rng(seed)),v=[];for(let n=p.lo;n<=p.hi;n++)if(p.ok(n))v.push(n);
   const L=v.length,order=v.map((n,i)=>[n,salience(n,i,L)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-  p.pts=new Map(order.map((n,r)=>{const q=r/(L-1);return[n,q<.3?10:q<.55?30:q<.75?60:q<.92?85:100]}));p.order=order;p.n=L;return p};
+  const leg=Math.max(1,Math.round(L*.03));/* Legendary: only the rarest ~3% (at least one answer) */
+  p.pts=new Map(order.map((n,r)=>{const q=r/(L-1);return[n,r>=L-leg?100:q<.3?10:q<.55?30:q<.8?60:85]}));p.order=order;p.n=L;return p};
 const PTS=[10,30,60,85,100],tier=p=>p>=100?4:p>=85?3:p>=60?2:p>=30?1:0;
 const TN=['Obvious','Common','Uncommon','Rare','Legendary'],EM=['⬜','🟦','🟩','🟪','🟨'];
 
@@ -228,12 +229,14 @@ const $=id=>document.getElementById(id),app=$('app'),root=document.documentEleme
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TC=['#cfc4ae','#4fb3c8','#2e7fa8','#e8734a','#f2c14e'];
 let depth=0;
-const setDepth=(pts,snap)=>{depth=pts/100;
+/* the dive is continuous: depth is the round's running total (700 points = the seabed) */
+const DIVE=1300;
+const setDepth=(total,snap,sink)=>{depth=total/700;
   if(snap){$('sea').style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>$('sea').style.transition=''))}
-  root.style.setProperty('--d',depth);document.body.classList.toggle('deep',pts>=12);
-  if(!snap&&pts>0){fx.boost=performance.now()+1900;dv.classList.remove('sink');dv.offsetWidth;dv.classList.add('sink')}};
-const countTo=(to,ms,done)=>{if(calm||!ms||!to){meter.textContent=f(to)+' m';done?.();return}
-  const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/ms);meter.textContent=f(Math.round(to*(1-(1-k)**3)))+' m';k<1?requestAnimationFrame(step):done?.()};requestAnimationFrame(step)};
+  root.style.setProperty('--d',depth);document.body.classList.toggle('deep',total>=60);
+  if(sink){fx.boost=performance.now()+DIVE;dv.classList.remove('sink');dv.offsetWidth;dv.classList.add('sink')}};
+const countTo=(from,to,ms,done)=>{if(calm||!ms||from==to){meter.textContent=f(to)+' m';done?.();return}
+  const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/ms);meter.textContent=f(Math.round(from+(to-from)*(1-(1-k)**3)))+' m';k<1?requestAnimationFrame(step):done?.()};requestAnimationFrame(step)};
 const tierTag=(t,txt,pop)=>`<span class="tier ${t}${pop?' pop':''}">${txt}</span>`;
 
 /* bubbles from the helmet, drifting maths "plankton", bursts for rare answers */
@@ -279,7 +282,8 @@ const save=()=>window.claude?.hot?.snapshot?.(()=>S);
 const load=()=>{round=S.seed!=null?makeRound(S.seed):[]};
 const cls=r=>r.ok?'t'+tier(r.pts):'x';
 const prog=()=>`<div class="prog">${round.map((_,i)=>{const r=S.res[i];return`<i${r?` class="${cls(r)}"`:i==S.idx?' class="on"':''}></i>`}).join('')}<span>Question ${S.idx+1} of 7 · ${S.mode=='daily'?'Daily dive':'Practice'}</span></div>`;
-const slate=html=>{app.style.animation='none';app.offsetHeight;app.style.animation='';app.innerHTML=html};
+const slate=(html,anim=true)=>{if(anim){app.style.animation='none';app.offsetHeight;app.style.animation=''}app.innerHTML=html};
+const sumTo=i=>(S.res||[]).slice(0,i).reduce((s,r)=>s+r.pts,0);
 const surface=()=>{setDepth(0);disc.textContent='?';meter.textContent='0 m';tg.innerHTML=''};
 
 const home=()=>{cancelAnimationFrame(raf);surface();const k=today(),done=ls.get('oddball:'+k),st=streak();
@@ -298,7 +302,7 @@ const home=()=>{cancelAnimationFrame(raf);surface();const k=today(),done=ls.get(
 
 const start=(mode,seed)=>{S={phase:'q',mode,seed,idx:0,res:[],day:today()};load();ask()};
 
-const ask=()=>{S.phase='q';save();surface();const p=round[S.idx];
+const ask=()=>{S.phase='q';save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';
   slate(`${prog()}<h2>Name ${p.q}</h2>
   <form id="f" novalidate><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Write a number"><button>Dive</button></form>
   <div class="air" id="air"><span>Air</span><div><b id="ab"></b></div><span id="as">${SECS} s</span></div>`);
@@ -326,22 +330,23 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   <div class="bar" aria-hidden="true">${p.order.map(n=>`<i class="t${tier(p.pts.get(n))}${n===a?' me':''}"></i>`).join('')}</div>
   <div class="ends"><span>Floats: obvious</span><span>${p.n} valid answers</span><span>Sinks: rarest</span></div>
   <div class="row"><span>Most obvious</span><b>${top}</b></div><div class="row"><span>Rarest</span><b>${rare}</b></div>
-  <div class="btns"><button id="next">${S.idx<6?'Next question':'Surface and see results'}</button></div>`);
+  <div class="btns"><button id="next">${S.idx<6?'Next question':'Surface and see results'}</button></div>`,false);
   $('next').focus({preventScroll:true});$('next').addEventListener('click',()=>{S.idx++;S.idx<7?ask():end()});
   const show=()=>{tg.innerHTML=tierTag(c,r.ok?TN[t]:a==null?'Out of air':'Wrong',!snap);if(snap||!r.ok)return;snd.win(t);if(t>=3&&!calm)fx.burst(TC[t],t==4?70:40)};
-  if(!r.ok){setDepth(0,snap);meter.textContent='0 m';if(!snap){snd.wrong();dv.classList.remove('no');dv.offsetWidth;dv.classList.add('no')}show();return}
-  setDepth(r.pts,snap);if(!snap)snd.sink();countTo(r.pts*10,snap?0:1900,show)};
+  const before=sumTo(S.idx);
+  if(!r.ok){setDepth(before,snap);meter.textContent=f(before*10)+' m';if(!snap){snd.wrong();dv.classList.remove('no');dv.offsetWidth;dv.classList.add('no')}show();return}
+  setDepth(before+r.pts,snap,!snap);if(!snap)snd.sink();countTo(before*10,(before+r.pts)*10,snap?0:DIVE,show)};
 
 const end=()=>{cancelAnimationFrame(raf);S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
   if(S.mode=='daily'&&!ls.get('oddball:'+S.day))ls.set('oddball:'+S.day,{total,res:S.res});
-  const avg=Math.round(total/7);setDepth(avg);disc.textContent=f(total);meter.textContent='';tg.innerHTML='';setTimeout(()=>tg.innerHTML=tierTag('t'+tier(avg),'Average: '+TN[tier(avg)],true),calm?0:1900);
+  const avg=Math.round(total/7);setDepth(total);disc.textContent=f(total);meter.textContent=f(total*10)+' m';tg.innerHTML=tierTag('t'+tier(avg),'Average: '+TN[tier(avg)],true);
   const grid=S.res.map(r=>r.ok?EM[tier(r.pts)]:'🟥').join(''),k=S.day||today();
   const share=`Oddball ${S.mode=='daily'?'#'+dayNo(k):'(practice)'}: ${total}/700 · ${f(total*10)} m\n${grid}`;
   slate(`<h3>${S.mode=='daily'?"Today's dive":'Practice dive'}</h3><div class="total">${total}<small> / 700 points</small></div>
   <p class="hint">You dived ${f(total*10)} m in total. Deepest single answer: ${f(best*10)} m</p>
   <table><tbody>${round.map((p,i)=>{const r=S.res[i];return`<tr><td>${p.q[0].toUpperCase()+p.q.slice(1)}</td><td>${r.a==null?'—':f(r.a)}</td><td>${tierTag(cls(r),r.ok?r.pts:'0')}</td></tr>`}).join('')}</tbody></table>
   <div class="btns"><button id="copy">Copy result</button><button class="alt" id="again">Practice dive</button><button class="alt" id="home">Home</button><span class="copied" id="cp"></span></div>`);
-  if(total>=450&&!calm)setTimeout(()=>fx.burst(TC[4],80),1900);
+  if(total>=450&&!calm)setTimeout(()=>fx.burst(TC[4],80),300);
   $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(share);$('cp').textContent='Copied'}catch{$('cp').textContent=share}});
   $('again').addEventListener('click',()=>start('practice',Math.floor(Math.random()*2**31)));
   $('home').addEventListener('click',()=>{S={phase:'home'};save();home()})};
