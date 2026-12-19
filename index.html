@@ -18,15 +18,13 @@ body{margin:0;color:var(--ink);font:19px/1.45 var(--text);overflow-x:clip;min-he
 #sea{position:fixed;left:0;top:0;width:var(--w);height:calc(var(--w) * 1.7778);z-index:-2;display:block;
   transform:translateY(calc(var(--d) * (100vh - var(--w) * 1.7778)));transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
-#sea img{width:100%;height:100%;display:block}
-#ruler{position:absolute;inset:0}
-#ruler b{position:absolute;left:calc(var(--w)*.072);z-index:0;transform:translateY(-50%);font:800 20px/1 var(--stencil);color:var(--cream);text-shadow:0 1px 4px rgba(0,10,20,.9);white-space:nowrap}
-#ruler b::before{content:"";display:inline-block;width:14px;height:3px;background:currentColor;margin-right:6px;vertical-align:5px}
-#rope{position:fixed;left:0;bottom:100%;width:10px;z-index:-1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:5px;overflow:hidden;pointer-events:none;box-shadow:0 0 0 2px rgba(8,18,28,.55),0 0 22px rgba(255,240,200,.18)}
-#rope i{display:block;flex:none;background:var(--c);transition:height 1.3s cubic-bezier(.45,.05,.25,1);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 4px,transparent 4px 9px)}
+#sea{overflow:hidden}#sea img{width:100%;height:100%;display:block;transform:scale(1.09);transform-origin:100% 0}
+#rope{position:fixed;left:0;bottom:100%;width:var(--rw,22px);z-index:-1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:11px 11px 4px 4px;overflow:hidden;pointer-events:none;box-shadow:0 0 0 3px rgba(8,18,28,.7),0 0 34px rgba(255,236,190,.28)}
+#rope i{display:block;flex:none;background:var(--c);filter:saturate(1.25) brightness(1.08);transition:height 1.3s cubic-bezier(.45,.05,.25,1);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 4px,transparent 4px 9px)}
 #rope i+i{box-shadow:inset 0 2px 0 rgba(8,18,28,.6)}
 .wrap{min-height:100vh;display:flex;flex-direction:column;padding:24px 4vw 28px max(16vw,120px)}
-header{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+header{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+.tag{order:-1;align-self:flex-start;margin-top:10px!important}
 h1{font:900 46px/1 var(--stencil);margin:0;color:var(--ink);transition:color 1s}
 .tag{margin:4px 0 0;flex:1 1 260px;color:var(--ink);transition:color 1s}
 body.deep h1,body.deep .tag{color:var(--cream)}
@@ -187,15 +185,24 @@ button.link.ink{color:var(--t2);font-size:inherit;min-height:0;padding:0;text-de
 .dlog .all .why{font-size:17px;margin:4px 0 6px}
 .all section{border-top:1px dashed rgba(23,34,46,.3)!important;padding:8px 0!important}
 .all h4{font-size:18px!important}.all section b{font-size:16px!important;padding:4px 7px!important}
+
+/* solo: the diver is the star — centred, bigger, nothing else on screen while it sinks */
+.diver{--dw:clamp(170px,22vw,330px)}
+body.solo main{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;gap:10px}
+body.solo .stage{justify-content:center}
+body.solo .diver{--dw:clamp(190px,min(24vw,31vh),340px)}
+body.solo main{padding:4px 0}.rv h2{font-size:clamp(40px,4.6vw,62px)}.rv strong{margin:8px 0 6px}.bare .btns{margin-top:20px}.slate.bare:not(.home) .rq{display:none}
+body.solo .slate.bare{width:min(640px,100%);padding-top:10px}
+.slate.hush>*{opacity:0}
 @media(max-width:860px){
   .dh,.dlog summary{grid-template-columns:22px minmax(0,1fr) auto 52px;gap:8px}.dlog .q{font-size:15px}.dlog .all{padding-left:4px}
   .slate.bare{background:rgba(3,17,28,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;padding:22px 16px}.rv h2{font-size:44px}
-  .emblem{width:46px;height:46px}.eq{font-size:16px;max-width:200px}#ruler b{font-size:15px}
+  .emblem{width:46px;height:46px}.eq{font-size:16px;max-width:200px}
   .wrap{padding:16px 12px 20px}
-  header{padding-left:22vw}h1{font-size:34px}.tag{display:none}
+  header{justify-content:flex-end}h1{font-size:34px}.tag{display:none}
   main{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;padding-top:8px}
-  .stage{padding-left:22vw;flex-wrap:nowrap;justify-content:flex-start}
-  .diver{--dw:clamp(130px,36vw,200px)}
+  .stage{flex-wrap:nowrap;justify-content:center}#rope{--rw:16px}
+  .diver{--dw:clamp(140px,40vw,210px)}body.solo .diver{--dw:clamp(170px,50vw,250px)}
   .read strong{font-size:clamp(38px,10vw,60px)}.tier{font-size:22px}
   .slate{padding:26px 22px 24px;border-width:5px}
   .ans strong{font-size:44px}.row{grid-template-columns:96px minmax(0,1fr)}.row b{font-size:19px}
@@ -205,7 +212,7 @@ button.link.ink{color:var(--t2);font-size:inherit;min-height:0;padding:0;text-de
 </style>
 </head>
 <body>
-<div id="sea"><img src="assets/scene.jpg" alt=""><div id="ruler" aria-hidden="true"></div></div>
+<div id="sea"><img src="assets/scene.jpg" alt=""></div>
 <canvas id="fx"></canvas>
 <div id="rope" aria-hidden="true"></div>
 <div class="wrap">
@@ -249,72 +256,78 @@ const rng=seed=>{let a=seed>>>0;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.im
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 
 /* ---------- question bank (GCSE) ---------- */
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const pfx=n=>{const o=[];for(let p=2;p*p<=n;p++){let k=0;while(n%p==0){n/=p;k++}if(k)o.push(k)}if(n>1)o.push(1);return o};/* exponents of the prime factorisation */
+const sq=n=>{let k=1;for(let d=2;d*d<=n;d++)while(n%(d*d)==0){n/=d*d;k*=d}return k};/* largest a with a² | n */
+const sgn=(b,x='')=>`${b<0?'−':'+'} ${Math.abs(b)==1&&x?'':Math.abs(b)}${x}`;
+const pyth=new Map();for(let a=1;a<200;a++)for(let b=a+1;b<200;b++){const c=Math.hypot(a,b);if(Number.isInteger(c))pyth.set(a*b/2,1)}
 const B=[
-r=>{const lo=r.pick([100,200,300,400,500]);return{q:`a prime number between ${lo} and ${lo+100}`,lo,hi:lo+100,ok:isP}},
-r=>{const[lo,hi]=r.pick([[100,1000],[200,2000],[1000,5000],[500,3000]]);return{q:`a square number between ${f(lo)} and ${f(hi)}`,lo,hi,ok:isSq}},
-r=>({q:`a cube number less than 10,000`,lo:1,hi:9999,ok:isCube}),
-r=>{const k=r.pick([7,8,9,11,12,13,14,15,17]);return{q:`a multiple of ${k} between 100 and 300`,lo:100,hi:300,ok:n=>n%k==0}},
-r=>{const N=r.pick([360,480,600,720,840,1260]);return{q:`a factor of ${N}`,lo:1,hi:N,ok:n=>N%n==0}},
-r=>{const[a,b]=r.pick([[4,6],[6,8],[6,10],[8,12],[9,12],[10,15],[12,18]]);return{q:`a common multiple of ${a} and ${b} under 300`,lo:1,hi:299,ok:n=>n%a==0&&n%b==0}},
-r=>{const N=r.pick([30,42,66,70,105]);return{q:`a number from 2 to 60 whose HCF with ${N} is 1`,lo:2,hi:60,ok:n=>gcd(n,N)==1}},
-r=>({q:`a triangular number up to 1,000`,lo:1,hi:1000,ok:isTri}),
-r=>{const a=r.pick([3,4,6,7,9,11]),b=r.pick([-5,-4,-2,-1,1,2,3,5]);return{q:`a term of the sequence with nth term ${a}n ${b<0?'−':'+'} ${Math.abs(b)}, between 100 and 300`,lo:100,hi:300,ok:n=>(n-b)%a==0&&(n-b)/a>=1}},
-r=>{const c=r.pick([-1,1,2,3,4,5,10]);return{q:`a term of the sequence with nth term n² ${c<0?'−':'+'} ${Math.abs(c)}, under 1,000`,lo:1,hi:999,ok:n=>n-c>0&&isSq(n-c)}},
-r=>({q:`the interior angle of a regular polygon, in degrees (whole numbers only)`,lo:60,hi:179,ok:a=>360%(180-a)==0&&360/(180-a)>=3}),
-r=>({q:`the exterior angle of a regular polygon, in degrees (whole numbers only)`,lo:1,hi:120,ok:a=>360%a==0}),
-r=>({q:`the hypotenuse of a right-angled triangle with whole-number sides, under 100`,lo:5,hi:99,ok:isHyp}),
-r=>({q:`a power of 2 under a million`,lo:1,hi:999999,ok:n=>isPow(n,2)}),
-r=>({q:`a power of 3 under 100,000`,lo:1,hi:99999,ok:n=>isPow(n,3)}),
-r=>({q:`a whole number d from 2 to 200 where 1/d is a terminating decimal`,lo:2,hi:200,ok:n=>{while(n%2==0)n/=2;while(n%5==0)n/=5;return n==1}}),
-r=>{const a=r.pick([2,3,4,5]),b=r.pick([-7,-5,-3,4,6,9]),c=r.int(30,80),x0=Math.floor((c-b)/a)+1,U=x0+r.int(15,40);
-  return{q:`a whole number x where ${a}x ${b<0?'−':'+'} ${Math.abs(b)} > ${c} and x < ${U}`,lo:x0-5,hi:U-1,ok:n=>a*n+b>c&&n<U}},
-r=>{const p=r.int(4,9),q=p+r.int(2,4);return{q:`a whole number whose square root is between ${p} and ${q}`,lo:p*p,hi:q*q,ok:n=>n>p*p&&n<q*q}},
-r=>{const S=r.int(6,14);return{q:`a 3-digit number whose digits add up to ${S}`,lo:100,hi:999,ok:n=>ds(n)==S}},
-r=>({q:`a 3-digit palindrome`,lo:100,hi:999,ok:isPal}),
-r=>({q:`a number under 100 with exactly 4 factors`,lo:1,hi:99,ok:n=>nf(n)==4}),
-r=>({q:`a number under 1,000 with exactly 3 factors`,lo:1,hi:999,ok:n=>nf(n)==3}),
-r=>({q:`a number from 1 to 100 with an odd number of factors`,lo:1,hi:100,ok:n=>nf(n)%2==1}),
-r=>({q:`a Fibonacci number under 10,000`,lo:1,hi:9999,ok:n=>FIB.has(n)}),
-r=>({q:`a leap year from 1900 to 2100`,lo:1900,hi:2100,ok:y=>y%4==0&&(y%100!=0||y%400==0)}),
-r=>({q:`a prime under 200 that has a "twin" (another prime 2 away)`,lo:2,hi:199,ok:p=>isP(p)&&(isP(p-2)||isP(p+2))}),
-r=>({q:`a number under 100 that is the product of two different primes`,lo:1,hi:99,ok:n=>{const d=smallF(n);return d>0&&isP(n/d)&&n/d!=d}}),
-r=>({q:`a number under 500 whose only prime factors are 2 and 3 (it must use both)`,lo:6,hi:499,ok:n=>{if(n%2||n%3)return false;while(n%2==0)n/=2;while(n%3==0)n/=3;return n==1}}),
-r=>({q:`a 3-digit multiple of 9 with no repeated digits`,lo:100,hi:999,ok:n=>n%9==0&&new Set(String(n)).size==3}),
-r=>{const[lo,hi]=r.pick([[1000,1000000],[100,100000]]);return{q:`a whole number n where 2ⁿ is between ${f(lo)} and ${f(hi)}`,lo:0,hi:30,ok:n=>2**n>lo&&2**n<hi}},
-r=>({q:`a 2-digit number that is a multiple of the sum of its digits`,lo:10,hi:99,ok:n=>n%ds(n)==0}),
-/* --- added: second half of the bank --- */
-r=>{const N=r.pick([40,60,80,120,250]);return{q:`a whole-number percentage p (1 to 99) where p% of ${N} is a whole number`,lo:1,hi:99,ok:p=>N*p%100==0}},
-r=>{const N=r.pick([6,10,12,15,21]);return{q:`a denominator d from 2 to 60 where the fraction ${N}/d can be simplified`,lo:2,hi:60,ok:d=>gcd(N,d)>1}},
-r=>({q:`the sum of the interior angles of a polygon, in degrees, under 5,000`,lo:180,hi:4999,ok:n=>n%180==0}),
-r=>({q:`the number of sides of a regular polygon whose interior angle is a whole number of degrees`,lo:3,hi:360,ok:n=>360%n==0}),
-r=>{const N=r.pick([150,300,500,800]);return{q:`a positive whole number x where x² < ${N}`,lo:1,hi:N,ok:x=>x*x<N}},
-r=>{const a=r.pick([3,4,6,8]),b=r.pick([1,2,3,5]),m=r.pick([5,7,11]);return{q:`a whole number x from 1 to 150 where ${a}x + ${b} is a multiple of ${m}`,lo:1,hi:150,ok:x=>(a*x+b)%m==0}},
-r=>{const[a,ra,b,rb]=r.pick([[4,1,5,2],[3,2,5,1],[4,3,7,2],[6,1,5,3]]);return{q:`a number from 1 to 300 that is ${ra} more than a multiple of ${a} and ${rb} more than a multiple of ${b}`,lo:1,hi:300,ok:n=>n%a==ra&&n%b==rb}},
-r=>{const p=r.int(2,4);return{q:`a whole number whose cube root is between ${p} and ${p+1}`,lo:p**3+1,hi:(p+1)**3-1,ok:n=>n>p**3&&n<(p+1)**3}},
-r=>{const h=r.pick([3,5,6,8]);return{q:`a whole number that rounds to ${h*100} to the nearest hundred`,lo:h*100-50,hi:h*100+49,ok:n=>Math.round(n/100)*100==h*100}},
-r=>{const s=r.pick([2,3,4,7]);return{q:`a whole number that rounds to ${f(s*1000)} to 1 significant figure`,lo:s*1000-500,hi:s*1000+499,ok:n=>n>=s*1000-500&&n<s*1000+500}},
-r=>{const k=r.pick([7,9,11,13]),e=r.pick([1,3,7,9]);return{q:`a multiple of ${k} under 1,000 that ends in the digit ${e}`,lo:1,hi:999,ok:n=>n%k==0&&n%10==e}},
-r=>({q:`a 2-digit prime that is still prime when you reverse its digits`,lo:10,hi:99,ok:n=>isP(n)&&isP(+[...String(n)].reverse().join(''))}),
-r=>({q:`a number under 1,000 that is the sum of two consecutive square numbers (like 4 + 9)`,lo:1,hi:999,ok:n=>{for(let k=1;k*k<n;k++)if(k*k+(k+1)**2==n)return true;return false}}),
-r=>({q:`a number under 1,000 that is the difference of two consecutive cube numbers (like 27 − 8)`,lo:1,hi:999,ok:n=>{for(let k=0;k<20;k++)if((k+1)**3-k**3==n)return true;return false}}),
-r=>{const[a,b]=r.pick([[6,12],[4,8],[10,20],[9,18]]);return{q:`a number under 200 that is a multiple of ${a} but not of ${b}`,lo:1,hi:199,ok:n=>n%a==0&&n%b!=0}},
-r=>({q:`the lowest common multiple of two different whole numbers from 2 to 12`,lo:2,hi:132,ok:n=>{for(let a=2;a<=12;a++)for(let b=a+1;b<=12;b++)if(a*b/gcd(a,b)==n)return true;return false}}),
-r=>({q:`a 2-digit number whose digits are both odd, with the tens digit bigger`,lo:10,hi:99,ok:n=>{const t=n/10|0,u=n%10;return t%2&&u%2&&t>u}}),
-r=>{const A=r.pick([60,72,84,90,120]);return{q:`the perimeter of a rectangle with whole-number sides and an area of ${A}`,lo:1,hi:2*A+2,ok:P=>{for(let w=1;w*w<=A;w++)if(A%w==0&&2*(w+A/w)==P)return true;return false}}},
-r=>{const P=r.pick([30,36,40,48]);return{q:`the area of a rectangle with whole-number sides and a perimeter of ${P}`,lo:1,hi:P*P/16,ok:A=>{for(let w=1;w<=P/4;w++)if(w*(P/2-w)==A)return true;return false}}},
-r=>({q:`the surface area of a cube with whole-number edges, under 2,000`,lo:1,hi:1999,ok:n=>n%6==0&&isSq(n/6)}),
-r=>{const m=r.pick([12,15,20,40,45]),k=60/gcd(60,m);return{q:`a whole-number speed under 120 km/h that covers a whole number of km in ${m} minutes`,lo:1,hi:119,ok:s=>s%k==0}},
-r=>{const[pc,up]=r.pick([[15,0],[25,0],[35,0],[20,1],[30,1]]),k=100/gcd(100,pc);return{q:`a whole-pound price under £300 that is still a whole number of pounds after a ${pc}% ${up?'increase':'discount'}`,lo:1,hi:299,ok:x=>x%k==0}},
-r=>{const[a,b]=r.pick([[3,5],[2,7],[4,5],[5,7],[3,8]]);return{q:`a number of sweets under 300 that can be shared exactly in the ratio ${a}:${b}`,lo:1,hi:299,ok:n=>n%(a+b)==0}},
-r=>({q:`a number d from 2 to 50 where 1/d is a recurring decimal`,lo:2,hi:50,ok:n=>{while(n%2==0)n/=2;while(n%5==0)n/=5;return n>1}}),
-r=>{const a=r.int(1,5),k=r.pick([2,3,4]);return{q:`a term of the sequence ${a}, ${a*k}, ${a*k*k}, ${a*k**3}, … under 100,000`,lo:1,hi:99999,ok:n=>n%a==0&&isPow(n/a,k)}},
-r=>({q:`a number under 100 whose square ends in the digit 6`,lo:1,hi:99,ok:n=>n*n%10==6}),
+/* ---- number ---- */
+r=>{const N=r.pick([180,240,360,420]),h=r.pick([6,12,15,20].filter(h=>N%h==0));return{q:`a number under 1,000 whose HCF with ${N} is ${h}`,lo:1,hi:999,ok:n=>gcd(n,N)==h}},
+r=>{const[a,L]=r.pick([[12,60],[18,90],[20,60],[12,84]]);return{q:`a number whose LCM with ${a} is ${L}`,lo:1,hi:L,ok:n=>lcm(n,a)==L}},
+r=>({q:`a number under 500 whose prime factorisation is p² × q`,lo:1,hi:499,ok:n=>{const e=pfx(n);return e.length==2&&e.sort().join()=='1,2'}}),
+r=>({q:`a number under 1,000 that is the product of three different primes`,lo:1,hi:999,ok:n=>{const e=pfx(n);return e.length==3&&e.every(k=>k==1)}}),
+r=>({q:`a number under 200 where √n simplifies to a√b (a > 1, b > 1)`,lo:2,hi:199,ok:n=>sq(n)>1&&!isSq(n)}),
+r=>{const k=r.pick([2,3,5,6,8,12]);return{q:`a number n under 500 where √n × √${k} is a whole number`,lo:1,hi:499,ok:n=>isSq(n*k)}},
+r=>({q:`a whole number n from 2 to 10,000 where n^(2/3) is a whole number`,lo:2,hi:10000,ok:isCube}),
+r=>({q:`a number that is both a square number and a cube number`,lo:1,hi:999999,ok:n=>isSq(n)&&isCube(n)}),
+r=>{const lo=r.pick([20,30]),hi=lo+r.pick([30,40]);return{q:`a whole number n where 9ⁿ ÷ 3⁴ is between 3^${lo} and 3^${hi}`,lo:0,hi:60,ok:n=>2*n-4>lo&&2*n-4<hi}},
+r=>({q:`a denominator d from 2 to 50 where 1/d is a recurring decimal`,lo:2,hi:50,ok:n=>{while(n%2==0)n/=2;while(n%5==0)n/=5;return n>1}}),
+r=>({q:`a denominator d from 2 to 200 where 1/d is a terminating decimal`,lo:2,hi:200,ok:n=>{while(n%2==0)n/=2;while(n%5==0)n/=5;return n==1}}),
+r=>{const[v,sf]=r.pick([[2500,2],[3700,2],[400,1],[6000,1]]),u=10**(String(v).length-sf);return{q:`a whole number in the error interval for ${f(v)} (rounded to ${sf} s.f.)`,lo:v-u/2,hi:v+u/2-1,ok:n=>n>=v-u/2&&n<v+u/2}},
+r=>({q:`a number under 200 that is the difference of two square numbers`,lo:1,hi:199,ok:n=>{for(let b=1;b<n;b++){if(isSq(n+b*b))return true}return false}}),
+r=>({q:`a number under 500 that is the sum of two square numbers`,lo:1,hi:499,ok:n=>{for(let a=1;2*a*a<=n;a++)if(isSq(n-a*a))return true;return false}}),
 r=>({q:`a prime p under 150 where p + 6 is also prime`,lo:2,hi:149,ok:p=>isP(p)&&isP(p+6)}),
-r=>({q:`a number of minutes under 1,000 that is a whole number of hours plus a quarter of an hour`,lo:1,hi:999,ok:n=>n%60==15}),
-r=>({q:`a 3-digit number whose digits go up from left to right (like 147)`,lo:100,hi:999,ok:n=>{const s=String(n);return s[0]<s[1]&&s[1]<s[2]}}),
-r=>({q:`a 2-digit number equal to the product of its digits plus the sum of its digits`,lo:10,hi:99,ok:n=>{const t=n/10|0,u=n%10;return t*u+t+u==n}}),
-r=>{const R=r.pick([60,72,90]);return{q:`a positive whole number x where 2x + 3y = ${R} for some positive whole number y`,lo:1,hi:R,ok:x=>{const y=(R-2*x)/3;return y>0&&Number.isInteger(y)}}},
-r=>({q:`a year from 2001 to 2099 whose digits add up to a prime number`,lo:2001,hi:2099,ok:y=>isP(ds(y))}),
+r=>{const lo=r.pick([100,300,500,700]);return{q:`a prime number between ${lo} and ${lo+100}`,lo,hi:lo+100,ok:isP}},
+r=>{const N=r.pick([720,1440,3600]);return{q:`a factor of ${f(N)} that is also a square number`,lo:1,hi:N,ok:n=>N%n==0&&isSq(n)}},
+r=>({q:`a number that is in both A and B, where A = multiples of 6 and B = factors of 360`,lo:1,hi:360,ok:n=>n%6==0&&360%n==0}),
+/* ---- algebra ---- */
+r=>{const a=r.int(2,6),b=r.int(-9,9)||1,lo=r.pick([-30,-20,-12]),hi=r.pick([60,75,90]);return{q:`an integer x where ${lo<0?'−'+-lo:lo} < ${a}x ${sgn(b)} ≤ ${hi}`,lo:-40,hi:60,ok:x=>a*x+b>lo&&a*x+b<=hi}},
+r=>{const[p,q]=r.pick([[4,10],[3,12],[6,9],[5,14],[8,11]]);return{q:`an integer x where x² ${sgn(q-p,'x')} − ${p*q} < 0`,lo:-40,hi:40,ok:x=>(x+p)*(x-q)<0}},
+r=>{const N=r.pick([24,30,36,40]);return{q:`a value of k where x² + kx + ${N} factorises with whole numbers`,lo:-N-1,hi:N+1,ok:k=>{for(let a=1;a<=N;a++)if(N%a==0&&Math.abs(k)==a+N/a)return true;return false}}},
+r=>{const b=r.pick([6,8,10]);return{q:`a whole number c under 100 where x² + ${b}x + c = 0 has no real solutions`,lo:1,hi:99,ok:c=>b*b-4*c<0}},
+r=>{const R=r.pick([25,65,85,50]);return{q:`the x-coordinate of a point with integer coordinates on the circle x² + y² = ${R*R}`,lo:-R,hi:R,ok:x=>isSq(R*R-x*x)}},
+r=>{const a=r.int(3,7),b=r.int(1,6),d=r.pick([0,1]);const seq=[1,2,3,4,5].map(n=>a*n*n+(d?b*n:b));return{q:`a term of the sequence ${seq.join(', ')}, … under 3,000`,lo:1,hi:2999,ok:t=>{for(let n=1;n<60;n++)if(a*n*n+(d?b*n:b)==t)return true;return false}}},
+r=>{const a=r.int(7,13),c=r.int(-6,9);const seq=[1,2,3,4].map(n=>a*n+c);return{q:`a term of ${seq.join(', ')}, … between 500 and 1,000`,lo:500,hi:1000,ok:t=>(t-c)%a==0}},
+r=>{const a=r.int(1,5),k=r.pick([2,3,4]);return{q:`a term of ${a}, ${a*k}, ${a*k*k}, ${a*k**3}, … under 100,000`,lo:1,hi:99999,ok:n=>n%a==0&&isPow(n/a,k)}},
+r=>{const[x,y]=r.pick([[2,5],[1,4],[3,4],[2,3]]);const s=[x,y];while(s.at(-1)<1e5)s.push(s.at(-1)+s.at(-2));const S=new Set(s);return{q:`a term of ${s.slice(0,5).join(', ')}, … (Fibonacci-type) under 50,000`,lo:1,hi:49999,ok:n=>S.has(n)}},
+r=>{const[a,b]=r.pick([[3,-2],[5,-1],[4,-3],[3,-5],[8,-7]]);return{q:`a whole number x under 100 where f(x) = ${a}x ${sgn(b)} is a square number`,lo:1,hi:99,ok:x=>isSq(a*x+b)}},
+r=>{const[a,b,R]=r.pick([[2,3,60],[2,3,72],[2,3,90],[3,4,96],[2,5,90]]);return{q:`a positive x where ${a}x + ${b}y = ${R}, with y also a positive integer`,lo:1,hi:R,ok:x=>{const y=(R-a*x)/b;return y>0&&Number.isInteger(y)}}},
+r=>{const c=r.int(20,40),m=r.int(2,4),k=r.int(-9,-3);return{q:`a whole number x under 80 where the line y = ${m+2}x ${sgn(k)} is above y = ${m}x + ${c}`,lo:1,hi:79,ok:x=>(m+2)*x+k>m*x+c}},
+r=>({q:`an output of fg(x) where f(x) = x² and g(x) = 2x + 1, for whole x under 30`,lo:1,hi:3600,ok:n=>{const r=Math.sqrt(n);return Number.isInteger(r)&&r%2==1&&r>=3&&r<=59}}),
+/* ---- ratio, proportion and rates ---- */
+r=>{const[a,b]=r.pick([[3,5],[2,7],[4,5],[5,7],[3,8]]);return{q:`a total under £300 that can be shared in the ratio ${a}:${b} in whole pounds`,lo:1,hi:299,ok:n=>n%(a+b)==0}},
+r=>{const[a,b]=r.pick([[4,7],[5,6],[3,10]]);return{q:`a school size from 500 to 1,000 if boys : girls = ${a} : ${b}`,lo:500,hi:1000,ok:n=>n%(a+b)==0}},
+r=>{const[pc,up]=r.pick([[15,0],[35,0],[20,1],[30,1],[12,0]]),k=100/gcd(100,pc);return{q:`a whole-pound price under £300 that stays whole after a ${pc}% ${up?'increase':'discount'}`,lo:1,hi:299,ok:x=>x%k==0}},
+r=>{const[rate,m]=r.pick([[10,100],[20,25],[30,100]]);return{q:`a whole-pound savings amount under £2,000 that is still whole after 2 years of ${rate}% compound interest`,lo:1,hi:1999,ok:x=>x%m==0}},
+r=>{const k=r.pick([2,3,5]);return{q:`a possible value of y if y ∝ x², y = ${4*k} when x = 2, and x is a whole number (y under 2,000)`,lo:1,hi:1999,ok:y=>y%k==0&&isSq(y/k)}},
+r=>{const N=r.pick([120,180,240]);const[x,y]=r.pick([[5,N/5],[6,N/6]]);return{q:`a whole number x if y ∝ 1/x, y = ${y} when x = ${x}, and y is also whole`,lo:1,hi:N,ok:x=>N%x==0}},
+r=>{const m=r.pick([12,15,20,40,45]),k=60/gcd(60,m);return{q:`a whole-number speed under 120 km/h that covers a whole number of km in ${m} minutes`,lo:1,hi:119,ok:s=>s%k==0}},
+r=>{const d=r.pick([120,180,240,360]);return{q:`a whole-number speed (km/h) that makes a ${d} km journey take a whole number of hours`,lo:1,hi:d,ok:s=>d%s==0}},
+/* ---- geometry and measures ---- */
+r=>({q:`the interior angle of a regular polygon (a whole number of degrees)`,lo:60,hi:179,ok:a=>360%(180-a)==0&&360/(180-a)>=3}),
+r=>({q:`the exterior angle of a regular polygon (a whole number of degrees)`,lo:1,hi:120,ok:a=>360%a==0}),
+r=>({q:`the sum of the interior angles of a polygon, under 5,000°`,lo:180,hi:4999,ok:n=>n%180==0}),
+r=>({q:`the hypotenuse of a right-angled triangle with whole-number sides, under 100`,lo:5,hi:99,ok:isHyp}),
+r=>({q:`a shorter side of a right-angled triangle with whole-number sides, under 60`,lo:1,hi:59,ok:a=>{for(let b=a+1;b<2000;b++)if(Number.isInteger(Math.hypot(a,b)))return true;return false}}),
+r=>({q:`the area of a right-angled triangle with whole-number sides, under 1,000`,lo:1,hi:999,ok:n=>pyth.has(n)}),
+r=>({q:`the largest angle of a triangle whose angles are whole numbers in an arithmetic sequence`,lo:61,hi:119,ok:x=>x>60&&x<120}),
+r=>{const R=r.pick([6,12]);return{q:`a whole-number angle θ under 360° so a sector of radius ${R} has area a whole multiple of π`,lo:1,hi:359,ok:t=>t*R*R%360==0}},
+r=>{const R=r.pick([9,18,10]);return{q:`a whole-number angle θ under 360° so an arc of radius ${R} has length a whole multiple of π`,lo:1,hi:359,ok:t=>t*2*R%360==0}},
+r=>{const A=r.pick([5,7,8,12]);return{q:`the area of an enlarged shape (under 1,000 cm²) if the original is ${A} cm² and the scale factor is a whole number`,lo:A+1,hi:999,ok:n=>n%A==0&&isSq(n/A)}},
+r=>({q:`the volume in cm³ of a cube with whole-number edges, between 1 litre and 100 litres`,lo:1000,hi:100000,ok:isCube}),
+r=>{const A=r.pick([60,72,84,90,120]);return{q:`the perimeter of a rectangle with whole-number sides and area ${A}`,lo:1,hi:2*A+2,ok:P=>{for(let w=1;w*w<=A;w++)if(A%w==0&&2*(w+A/w)==P)return true;return false}}},
+r=>{const P=r.pick([30,36,40,48]);return{q:`the area of a rectangle with whole-number sides and perimeter ${P}`,lo:1,hi:P*P/16,ok:A=>{for(let w=1;w<=P/4;w++)if(w*(P/2-w)==A)return true;return false}}},
+r=>({q:`the surface area of a cube with whole-number edges, under 2,000`,lo:1,hi:1999,ok:n=>n%6==0&&isSq(n/6)}),
+r=>({q:`an angle x from 0° to 1,500° where tan x = 1`,lo:0,hi:1500,ok:x=>x%180==45}),
+r=>({q:`an angle x from 0° to 2,000° where sin x = ½`,lo:0,hi:2000,ok:x=>x%360==30||x%360==150}),
+r=>({q:`an angle x from 0° to 1,000° where cos x = 0`,lo:0,hi:1000,ok:x=>x%180==90}),
+/* ---- probability and statistics ---- */
+r=>{const[a,b]=r.pick([[3,8],[2,9],[5,12],[4,15]]);return{q:`the total number of counters in a bag (under 200) if P(red) = ${a}/${b}`,lo:1,hi:199,ok:n=>n%b==0}},
+r=>{const d=[4,9,10,13].map(x=>x+r.int(0,3)),S=d.reduce((a,b)=>a+b,0);return{q:`a fifth number under 100 to add to ${d.join(', ')} so the mean is a whole number`,lo:1,hi:99,ok:x=>(S+x)%5==0}},
+r=>({q:`the number of possible outfits with 2 to 12 shirts and 2 to 12 pairs of trousers`,lo:4,hi:144,ok:n=>{for(let a=2;a<=12;a++)if(n%a==0&&n/a>=2&&n/a<=12)return true;return false}}),
+r=>{const m=r.pick([12,15,20]);return{q:`the largest of five whole numbers with mean ${m} and range ${m}`,lo:m,hi:3*m,ok:L=>{const s=L-m,rest=5*m-L-s;return s>=0&&rest>=3*s&&rest<=3*L}}},
+r=>{const p=r.pick([[1,6],[1,4],[3,10]]);return{q:`a number of trials under 300 where the expected frequency of P = ${p[0]}/${p[1]} is a whole number`,lo:1,hi:299,ok:n=>n*p[0]%p[1]==0}},
 ];
 
 /* ---------- rarity model ---------- */
@@ -346,11 +359,15 @@ const $=id=>document.getElementById(id),app=$('app'),root=document.documentEleme
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,G=!calm&&window.gsap?window.gsap:null;
 /* the descent rope: one segment per answer, coloured by tier, as long as the distance it sank */
 const rope=$('rope');let ropeN=0;
-const drawRope=(n,grow)=>{ropeN=n;const sea=$('sea'),s=(sea.offsetHeight-innerHeight)/700,b=dv.getBoundingClientRect(),res=(S.res||[]).slice(0,n);
-  const y0=b.top+b.height*.1;$('ruler').innerHTML=Array.from({length:15},(_,i)=>`<b style="top:${y0+i*50*s}px">${f(i*500)} m</b>`).join('');
-  rope.style.left=(b.left+b.width*.5-5)+'px';rope.style.bottom=(innerHeight-(b.top+b.height*.1))+'px';
+const placeRope=()=>{const b=dv.getBoundingClientRect(),w=rope.offsetWidth;rope.style.left=(b.left+b.width*.5-w/2)+'px';rope.style.bottom=(innerHeight-(b.top+b.height*.1))+'px'};
+const drawRope=(n,grow)=>{ropeN=n;const sea=$('sea'),s=(sea.offsetHeight-innerHeight)/700,res=(S.res||[]).slice(0,n);placeRope();
   rope.innerHTML=res.map((r,i)=>`<i class="${r.ok?'t'+tier(r.pts):'x'}" style="height:${grow&&i==n-1?0:r.pts*s}px"></i>`).join('');
   if(grow&&n){const last=rope.lastElementChild;requestAnimationFrame(()=>requestAnimationFrame(()=>last.style.height=res[n-1].pts*s+'px'))}};
+/* switch between the split layout (question card beside the diver) and solo (diver centred), gliding the diver across */
+const stg=document.querySelector('.stage');
+const solo=(on,snap)=>{if(document.body.classList.contains('solo')==on)return;const a=stg.getBoundingClientRect();document.body.classList.toggle('solo',on);
+  if(!G||snap){placeRope();return}const b=stg.getBoundingClientRect();
+  G.fromTo(stg,{x:a.left-b.left,y:a.top-b.top},{x:0,y:0,duration:.75,ease:'power3.inOut',onUpdate:placeRope,onComplete:placeRope})};
 addEventListener('resize',()=>drawRope(ropeN));
 /* springy feedback on every button press */
 addEventListener('pointerdown',e=>{const b=e.target.closest?.('button');if(b&&G)G.fromTo(b,{scale:.9},{scale:1,duration:.6,ease:'elastic.out(1,.35)',overwrite:true})});
@@ -428,7 +445,7 @@ const howTo=()=>{const d=modal(`<form method="dialog" class="lg-top"><h3>How it 
   <p class="hint">A new dive every day. Want a warm-up? <button class="link ink" id="prac">Try a practice dive</button></p>`);
   d.querySelector('#prac').addEventListener('click',()=>{d.close();start('practice',Math.floor(Math.random()*2**31))})};
 
-const home=()=>{cancelAnimationFrame(raf);app.classList.add('bare','home');surface();drawRope(0);const k=today(),done=ls.get('oddball:'+k),st=streak();
+const home=()=>{cancelAnimationFrame(raf);app.classList.add('bare','home');app.classList.remove('hush');solo(true,true);surface();drawRope(0);const k=today(),done=ls.get('oddball:'+k),st=streak();
   const when=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   slate(`<p class="kick">Daily dive No. ${dayNo(k)} · ${when}</p>
   <h2>Name a number<br>nobody else would.</h2>
@@ -440,7 +457,7 @@ const home=()=>{cancelAnimationFrame(raf);app.classList.add('bare','home');surfa
 
 const start=(mode,seed)=>{S={phase:'q',mode,seed,idx:0,res:[],day:today()};load();ask()};
 
-const ask=()=>{S.phase='q';app.classList.remove('bare','home');save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';eq(S.idx);
+const ask=()=>{S.phase='q';app.classList.remove('bare','home','hush');solo(false);save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';eq(S.idx);
   slate(`${prog()}<h2>Name ${p.q}</h2>
   <form id="f" novalidate><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Write a number"><button>Dive</button></form>
   <div class="air" id="air"><span>Air</span><div><b id="ab"></b></div><span id="as">${SECS} s</span></div>`);
@@ -469,7 +486,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&$('log').open){e.preventDefau
 
 const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cls(r);
   const why=a==null?"Out of air. Time's up.":r.ok?'':(a<p.lo||a>p.hi)?`${f(a)} is out of range.`:`${f(a)} doesn't fit. ${facts(a)}`;
-  disc.textContent=a==null?'?':f(a);tg.innerHTML='';app.classList.add('bare');
+  disc.textContent=a==null?'?':f(a);tg.innerHTML='';app.classList.add('bare');if(!snap)app.classList.add('hush');solo(true,snap);
   slate(`${prog()}<p class="rq">Name ${p.q}</p>
   <div class="rv ${c}"><h2>${r.ok?TN[t]:a==null?'Out of air':'Wrong'}</h2>
   <strong>${a==null?'—':'“'+f(a)+'”'}</strong>
@@ -477,9 +494,9 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   <p class="fl">${r.ok?FLAV[t]:why}</p>${r.ok&&a>1&&a<1e7?`<p class="work">${pf(a)}</p>`:''}</div>
   <div class="btns"><button id="next">${S.idx<6?'Descend ▼':'Surface ▲'}</button></div>`,false);
   $('next').focus({preventScroll:true});$('next').addEventListener('click',()=>{app.classList.remove('bare','home');S.idx++;S.idx<7?ask():end()});
-  const parts=app.querySelectorAll('.rv>*,.btns');
+  const parts=app.querySelectorAll('.prog,.rq,.rv>*,.btns');
   const show=()=>{eq(S.idx+1,r.ok);
-    if(!snap){if(G)G.fromTo(parts,{y:16,opacity:0},{y:0,opacity:1,duration:.5,stagger:.09,ease:'power3.out'});else parts.forEach(e=>e.style.opacity=1);
+    if(!snap){app.classList.remove('hush');if(G)G.fromTo(parts,{y:16,opacity:0},{y:0,opacity:1,duration:.5,stagger:.09,ease:'power3.out'});else parts.forEach(e=>e.style.opacity=1);
       if(G&&r.ok)G.fromTo(meter,{scale:1.12},{scale:1,transformOrigin:'left center',duration:.5,ease:'back.out(3)'})}
     if(snap||!r.ok)return;snd.win(t);if(t>=3&&!calm)fx.burst(TC[t],t==4?70:40)};
   if(!snap)parts.forEach(e=>e.style.opacity=0);
@@ -488,7 +505,7 @@ const reveal=snap=>{const p=round[S.idx],r=S.res[S.idx],t=tier(r.pts),a=r.a,c=cl
   if(!r.ok){setDepth(before,snap);meter.textContent=f(before*10)+' m';if(!snap){snd.wrong();dv.classList.remove('no');dv.offsetWidth;dv.classList.add('no')}show();return}
   setDepth(before+r.pts,snap,!snap);if(!snap)snd.sink();countTo(before*10,(before+r.pts)*10,snap?0:DIVE,show)};
 
-const end=()=>{cancelAnimationFrame(raf);app.classList.remove('bare','home');S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
+const end=()=>{cancelAnimationFrame(raf);app.classList.remove('bare','home','hush');solo(false);S.phase='end';save();const total=S.res.reduce((s,r)=>s+r.pts,0),best=Math.max(0,...S.res.map(r=>r.pts));
   if(S.mode=='daily'&&!ls.get('oddball:'+S.day))ls.set('oddball:'+S.day,{total,res:S.res});
   const avg=Math.round(total/7);setDepth(total);disc.textContent=f(total);meter.textContent=f(total*10)+' m';tg.innerHTML=tierTag('t'+tier(avg),TN[tier(avg)]+' avg',true);popTag();drawRope(7);eq(7);
   const grid=S.res.map(r=>r.ok?EM[tier(r.pts)]:'🟥').join(''),k=S.day||today();
