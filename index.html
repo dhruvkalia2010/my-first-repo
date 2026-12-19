@@ -271,7 +271,6 @@ const home=()=>{cancelAnimationFrame(raf);surface();const k=today(),done=ls.get(
   slate(`<h2>Name a number nobody else would.</h2>
   <ol><li>7 maths questions, 25 seconds of air each.</li><li>Write one correct whole number on the slate.</li><li>The diver carries it down. Obvious answers stay shallow; rare ones sink deep. Every metre is a point.</li></ol>
   <div class="tiers">${TN.map((n,i)=>tierTag('t'+i,n)).join('')}</div>
-  <p class="hint">"A prime under 100": 2 is right, but everyone says it. 89 sinks much deeper.</p>
   ${done?`<p><b>You dived ${done.total} m today.</b> Come back tomorrow, or practise.</p>`:''}${st?`<p class="hint">Streak: ${st} day${st>1?'s':''}</p>`:''}
   <div class="btns">${done?`<button id="see">See today's dive</button>`:`<button id="daily">Start today's dive</button>`}<button class="alt" id="prac">Practice dive</button></div>`);
   $('daily')?.addEventListener('click',()=>start('daily',hash('oddball'+k)));
