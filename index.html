@@ -573,6 +573,13 @@ const boot=d=>{if(d&&d.phase&&d.phase!='home'&&d.seed!=null){S=d;load();if(S.pha
   if(run&&run.res&&run.seed===hash('oddball'+k)){start('daily',run.seed);return}
   home()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+/* new day while the tab stayed open (phones keep tabs alive for days): bring up today's dive.
+   A practice dive is left alone; its Home button shows today. */
+let onDay=today();
+const rollover=()=>{const k=today();if(k==onDay)return;if(S.mode=='practice')return;
+  onDay=k;cancelAnimationFrame(raf);if($('log').open)$('log').close();S={phase:'home'};home()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollover()});
+addEventListener('focus',rollover);addEventListener('pageshow',rollover);setInterval(rollover,60e3);
 
 window.__oddball={B,build,makeRound,round:()=>round};
 }
