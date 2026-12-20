@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Tutoring Co. – Book a lesson</title>
+<meta name="description" content="One-to-one tutoring in maths, English and science. Book a lesson online in minutes.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="brand-mark">YT</span> Your Tutoring Co.</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" class="nav-links">
+      <a href="#subjects">Subjects</a>
+      <a href="#tutors">Tutors</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book" class="btn btn-small">Book a lesson</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">One-to-one tutoring · online &amp; in person</p>
+        <h1>Confident learners, better grades.</h1>
+        <p class="lead">Expert tutors for KS2, KS3, GCSE and A-level. Pick a subject, choose your tutor and book a time that suits you, all in under two minutes.</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn">Book a lesson</a>
+          <a href="#how" class="btn btn-ghost">How it works</a>
+        </div>
+        <ul class="trust">
+          <li><strong>[000+]</strong> students taught</li>
+          <li><strong>[4.9★]</strong> average rating</li>
+          <li><strong>Free</strong> 15-min intro call</li>
+        </ul>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-card-row"><span class="dot green"></span> Maths · GCSE</div>
+        <div class="hero-card-time">Tue 14:00 – 15:00</div>
+        <div class="hero-card-tutor"><span class="avatar">A</span> with [Tutor name]</div>
+        <div class="hero-card-tag">Booked ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>1</span><h3>Choose a subject</h3><p>Tell us the subject and level you need help with.</p></li>
+        <li><span>2</span><h3>Pick a tutor</h3><p>Browse tutor profiles, or let us match you.</p></li>
+        <li><span>3</span><h3>Book a time</h3><p>Select a free slot from the live calendar.</p></li>
+        <li><span>4</span><h3>Start learning</h3><p>Get a confirmation email with your lesson link.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="subjects" class="section alt">
+    <div class="wrap">
+      <h2>Subjects</h2>
+      <p class="section-lead">Replace these cards with the subjects you offer.</p>
+      <div class="cards" id="subject-cards"></div>
+    </div>
+  </section>
+
+  <section id="tutors" class="section">
+    <div class="wrap">
+      <h2>Meet the tutors</h2>
+      <p class="section-lead">Placeholder profiles. Edit the list in <code>app.js</code>.</p>
+      <div class="cards" id="tutor-cards"></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section alt">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <div class="cards pricing">
+        <div class="card price">
+          <h3>Single lesson</h3>
+          <p class="amount">£[00]<small>/hour</small></p>
+          <ul><li>Pay as you go</li><li>Any subject</li><li>Cancel up to 24h before</li></ul>
+          <a href="#book" class="btn btn-ghost">Book</a>
+        </div>
+        <div class="card price featured">
+          <p class="badge">Most popular</p>
+          <h3>Block of 10</h3>
+          <p class="amount">£[00]<small>/hour</small></p>
+          <ul><li>Save [10]%</li><li>Same tutor every week</li><li>Progress reports</li></ul>
+          <a href="#book" class="btn">Book</a>
+        </div>
+        <div class="card price">
+          <h3>Exam intensive</h3>
+          <p class="amount">£[00]<small>/hour</small></p>
+          <ul><li>Past-paper practice</li><li>Exam technique</li><li>Holiday courses</li></ul>
+          <a href="#book" class="btn btn-ghost">Book</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="section">
+    <div class="wrap">
+      <h2>Book a lesson</h2>
+      <p class="section-lead">Template only: bookings are not saved yet. See the note at the bottom of <code>app.js</code>.</p>
+
+      <div class="booking">
+        <ol class="progress" aria-label="Booking steps">
+          <li class="active">Subject</li><li>Tutor</li><li>Time</li><li>Details</li>
+        </ol>
+
+        <form id="booking-form" novalidate>
+          <!-- Step 1 -->
+          <fieldset class="step active" data-step="0">
+            <legend>What do you need help with?</legend>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject" required></select>
+            </div>
+            <div class="field">
+              <label for="level">Level</label>
+              <select id="level" name="level" required>
+                <option value="">Choose a level</option>
+                <option>KS2 (age 7–11)</option>
+                <option>KS3 (age 11–14)</option>
+                <option>GCSE</option>
+                <option>A-level</option>
+                <option>Adult learner</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="label">Format</span>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="format" value="Online" checked> Online</label>
+                <label class="choice"><input type="radio" name="format" value="In person"> In person</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset class="step" data-step="1">
+            <legend>Choose your tutor</legend>
+            <div class="tutor-pick" id="tutor-pick"></div>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset class="step" data-step="2">
+            <legend>Pick a date and time</legend>
+            <div class="dates" id="date-pick" role="radiogroup" aria-label="Date"></div>
+            <div class="slots" id="slot-pick" role="radiogroup" aria-label="Time"></div>
+            <p class="hint" id="slot-hint">Choose a date to see available times.</p>
+          </fieldset>
+
+          <!-- Step 4 -->
+          <fieldset class="step" data-step="3">
+            <legend>Your details</legend>
+            <div class="grid-2">
+              <div class="field"><label for="name">Parent / student name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="student">Student's name (if different)</label><input id="student" name="student"></div>
+            </div>
+            <div class="field"><label for="notes">Anything the tutor should know?</label><textarea id="notes" name="notes" rows="3" placeholder="Topics to cover, exam board, upcoming tests…"></textarea></div>
+            <div class="summary" id="summary"></div>
+          </fieldset>
+
+          <p class="error" id="form-error" role="alert"></p>
+
+          <div class="form-nav">
+            <button type="button" class="btn btn-ghost" id="back">Back</button>
+            <button type="button" class="btn" id="next">Next</button>
+            <button type="submit" class="btn" id="submit">Confirm booking</button>
+          </div>
+        </form>
+
+        <div class="confirmation" id="confirmation" hidden>
+          <div class="tick">✓</div>
+          <h3>You're booked in!</h3>
+          <p id="confirm-text"></p>
+          <button class="btn btn-ghost" id="book-another">Book another lesson</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section alt">
+    <div class="wrap narrow">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How do online lessons work?</summary><p>[Explain your video platform, whiteboard tools and what students need.]</p></details>
+      <details><summary>Can I cancel or reschedule?</summary><p>[Your cancellation policy, e.g. free changes up to 24 hours before.]</p></details>
+      <details><summary>Are your tutors DBS checked?</summary><p>[Describe vetting, qualifications and safeguarding.]</p></details>
+      <details><summary>How do I pay?</summary><p>[Card at booking, invoice, or bank transfer.]</p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap contact">
+      <div>
+        <h2>Questions? Get in touch.</h2>
+        <p>[email@yourtutoringco.co.uk] · [01234 567890]</p>
+        <p>[Address or area served]</p>
+      </div>
+      <a href="#book" class="btn">Book a lesson</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="year"></span> Your Tutoring Co. · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Safeguarding</a></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
