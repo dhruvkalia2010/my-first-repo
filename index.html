@@ -465,7 +465,9 @@ const snd={on:false,ctx:null,
 /* ---------- game ---------- */
 let S={phase:'home'},round=[],raf=0,deadline=0,lastSec=0;
 const SECS=25;
-const save=()=>window.claude?.hot?.snapshot?.(()=>S);
+/* the daily dive is saved after every step, so a refresh or a return visit can't replay it */
+const runKey=d=>'oddball:run:'+d;
+const save=()=>{window.claude?.hot?.snapshot?.(()=>S);if(S.mode=='daily'&&S.day&&S.phase!='home')ls.set(runKey(S.day),S)};
 const load=()=>{round=S.seed!=null?makeRound(S.seed):[]};
 const cls=r=>r.ok?'t'+tier(r.pts):'x';
 const prog=()=>`<div class="prog">${round.map((_,i)=>{const r=S.res[i];return`<i${r?` class="${cls(r)}"`:i==S.idx?' class="on"':''}></i>`}).join('')}<span>Question ${S.idx+1} of 7 · ${S.mode=='daily'?'Daily dive':'Practice'}</span></div>`;
@@ -492,12 +494,14 @@ const home=()=>{cancelAnimationFrame(raf);app.classList.add('bare','home');app.c
   slate(`<p class="kick">Daily dive No. ${dayNo(k)} · ${when}</p>
   <h2>Name a number<br>nobody else would.</h2>
   ${done?`<p class="kick">Today: ${done.total} pts · ${f(done.total*10)} m${st?` · ${st}-day streak`:''}</p>`:st?`<p class="kick">${st}-day streak</p>`:''}
-  <div class="btns">${done?`<button id="see">See today's dive</button>`:`<button id="daily">Dive ▼</button>`}<button class="link" id="how">How it works</button></div>`);
+  <div class="btns">${done?`<button id="see">See today's dive</button>`:`<button id="daily">${ls.get(runKey(k))?'Continue dive ▼':'Dive ▼'}</button>`}<button class="link" id="how">How it works</button></div>`);
   $('daily')?.addEventListener('click',()=>{app.classList.remove('home');start('daily',hash('oddball'+k))});
   $('see')?.addEventListener('click',()=>{app.classList.remove('home');S={phase:'end',mode:'daily',seed:hash('oddball'+k),idx:7,res:done.res,day:k};load();end()});
   $('how').addEventListener('click',howTo)};
 
-const start=(mode,seed)=>{S={phase:'q',mode,seed,idx:0,res:[],day:today()};load();ask()};
+const start=(mode,seed)=>{const k=today(),run=mode=='daily'&&ls.get(runKey(k));
+  if(run&&run.seed===seed&&run.res){S=run;load();S.phase=='reveal'?reveal(true):S.idx>=7?end():ask();return}
+  S={phase:'q',mode,seed,idx:0,res:[],day:k,dl:0};load();ask()};
 
 const ask=()=>{S.phase='q';app.classList.remove('bare','home','hush');solo(false);save();const p=round[S.idx],tot=sumTo(S.idx);setDepth(tot,!S.idx);drawRope(S.idx);disc.textContent='?';meter.textContent=f(tot*10)+' m';tg.innerHTML='';eq(S.idx);
   slate(`${prog()}<h2>Name ${p.q}</h2>
@@ -507,7 +511,7 @@ const ask=()=>{S.phase='q';app.classList.remove('bare','home','hush');solo(false
   $('ans').addEventListener('input',e=>{const v=e.target.value.replace(/[^\d−-]/g,'');disc.textContent=v?f(+v.replace('−','-')||0):'?'});
   $('f').addEventListener('submit',e=>{e.preventDefault();const i=$('ans'),raw=i.value.replace(/[,\s]/g,'').replace('−','-');
     if(!/^-?\d+$/.test(raw)){i.value='';i.placeholder='Whole numbers only';i.classList.remove('shake');i.offsetWidth;i.classList.add('shake');return}answer(+raw)});
-  deadline=performance.now()+SECS*1000;lastSec=SECS;cancelAnimationFrame(raf);
+  if(!S.dl){S.dl=Date.now()+SECS*1000;save()}deadline=performance.now()+(S.dl-Date.now());lastSec=Math.ceil((S.dl-Date.now())/1000);cancelAnimationFrame(raf);
   const tick=()=>{const left=Math.max(0,deadline-performance.now()),s=Math.ceil(left/1000);$('ab').style.width=left/SECS/10+'%';$('as').textContent=s+' s';$('air').classList.toggle('low',left<6000);
     if(s<lastSec){lastSec=s;if(s<=5&&s>0)snd.tick()}
     if(left<=0)answer(null);else raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
@@ -515,7 +519,7 @@ const ask=()=>{S.phase='q';app.classList.remove('bare','home','hush');solo(false
 const facts=n=>n>1&&n<1e7?pf(n)+'.':'';
 
 const answer=a=>{cancelAnimationFrame(raf);const p=round[S.idx],ok=a!=null&&a>=p.lo&&a<=p.hi&&p.ok(a),pts=ok?p.pts.get(a):0;
-  S.res.push({a,ok,pts});S.phase='reveal';save();reveal(false)};
+  S.res.push({a,ok,pts});S.dl=0;S.phase='reveal';save();reveal(false)};
 
 /* one line per tier, Krillion-style: say what the answer means, nothing else */
 const FLAV=['The number everyone reaches for first.','Plenty of divers wrote that one too.','Off the beaten number line.','Hardly anyone thought of that.','One in a million. Possibly literally.'];
@@ -562,7 +566,12 @@ const end=()=>{cancelAnimationFrame(raf);app.classList.remove('bare','home','hus
   $('again').addEventListener('click',()=>start('practice',Math.floor(Math.random()*2**31)));
   $('home').addEventListener('click',()=>{S={phase:'home'};save();home()})};
 
-const boot=d=>{if(d&&d.phase&&d.phase!='home'&&d.seed!=null){S=d;load();if(S.phase=='q')ask();else if(S.phase=='reveal')reveal(true);else end()}else home()};
+const boot=d=>{if(d&&d.phase&&d.phase!='home'&&d.seed!=null){S=d;load();if(S.phase=='q')ask();else if(S.phase=='reveal')reveal(true);else end();return}
+  /* coming back later the same day: show the finished dive, or carry on an unfinished one */
+  const k=today(),done=ls.get('oddball:'+k),run=ls.get(runKey(k));
+  if(done){S={phase:'end',mode:'daily',seed:hash('oddball'+k),idx:7,res:done.res,day:k};load();end();return}
+  if(run&&run.res&&run.seed===hash('oddball'+k)){start('daily',run.seed);return}
+  home()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 
 window.__oddball={B,build,makeRound,round:()=>round};
